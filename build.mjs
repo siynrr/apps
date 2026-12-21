@@ -79,7 +79,9 @@ function noteFor(app) {
   if (app.download && app.download.note) bits.push(app.download.note);
   if (app.note) bits.push(app.note);
   if (app.icon_note) bits.push('Icon is a placeholder.');
-  return bits.length ? `<p class="note">${bits.map(esc).join(' · ')}</p>` : '';
+  if (!bits.length) return '';
+  const clean = bits.map((s) => esc(String(s).replace(/\.$/, '')));
+  return `<p class="note">${clean.join('. ')}.</p>`;
 }
 
 // ---------- landing page ----------
