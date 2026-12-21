@@ -68,5 +68,66 @@
       "links": [],
       "note": "Built for my own phone. Not published."
     }
-  ]
+  ],
+  "sites": {
+    "heading": "Other places I build",
+    "_note": "ADDING A SITE: add one item to an existing group's items. ADDING A GROUP: add {\"label\": \"...\", \"items\": [...]} to groups. The label is the only style a group has, so a new group needs no new CSS or markup. Groups render in array order. Every href here is checked live; do not add a site that is parked, for sale or unreachable.",
+    "groups": [
+      {
+        "label": "Writing",
+        "items": [
+          {
+            "name": "siynrr.me",
+            "href": "https://www.siynrr.me/",
+            "line": "My personal site: work, writing and background."
+          },
+          {
+            "name": "blog.siynrr.me",
+            "href": "https://blog.siynrr.me/",
+            "line": "Articles on business research, AI search visibility and freelancing."
+          },
+          {
+            "name": "forbis.siynrr.me",
+            "href": "https://forbis.siynrr.me/",
+            "line": "Forbis Journal, an independent business and markets publication."
+          }
+        ]
+      },
+      {
+        "label": "Tools",
+        "items": [
+          {
+            "name": "ai.siynrr.me",
+            "href": "https://ai.siynrr.me/",
+            "line": "SIYNRR AI, a free AI assistant for questions, code and images."
+          },
+          {
+            "name": "cheat.siynrr.me",
+            "href": "https://cheat.siynrr.me/",
+            "line": "CheatRef, a library of AI prompts and commands."
+          },
+          {
+            "name": "ghostools.com",
+            "href": "https://www.ghostools.com/",
+            "line": "GhosTools, 84 practical tools for work and everyday tasks."
+          }
+        ]
+      },
+      {
+        "label": "Shop and audio",
+        "items": [
+          {
+            "name": "shop.siynrr.me",
+            "href": "https://shop.siynrr.me/",
+            "line": "BlackFrame, digital downloads: planners, templates and kits."
+          },
+          {
+            "name": "pod.siynrr.me",
+            "href": "https://pod.siynrr.me/",
+            "line": "Podbonds, an independent podcast on ideas and perspectives."
+          }
+        ]
+      }
+    ]
+  }
 }
