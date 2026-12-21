@@ -6,7 +6,8 @@
     "lede": "Every app I build, in one place. Android first, free to use. Download the build, or read what it does first.",
     "owner": "SIYNRR",
     "owner_url": "https://go.siynrr.me",
-    "home_url": "https://siynrr.me"
+    "home_url": "https://siynrr.me",
+    "mark_small": "assets/mark-flat.svg"
   },
   "apps": [
     {
@@ -15,12 +16,20 @@
       "status": "In development",
       "state": "dev",
       "description": "A language app for the gaps in your day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.",
-      "icon": "assets/icon-jisro.png",
-      "icon_note": "placeholder",
+      "icon": "assets/icon-jisro-tile.svg",
       "local_page": true,
       "download": null,
       "home": null,
-      "pending": "The Android build is not finished. This page is the app's home, and it will hold the download the day it is ready."
+      "pending": "The Android build is not finished. This page is the app's home, and it will hold the download the day it is ready.",
+      "page_icon": "assets/icon-jisro.svg",
+      "share_image": "assets/icon-jisro-share-512.png",
+      "favicon": {
+        "svg": "assets/jisro-favicon.svg",
+        "ico": "assets/jisro-favicon.ico",
+        "png32": "assets/jisro-favicon-32.png",
+        "apple": "assets/jisro-favicon-180.png"
+      },
+      "_note": "icon = the small optical cut for the timeline tile (52-64px). page_icon = the full-detail cut for the app page header (84-104px). They are deliberately different files; do not point the tile at page_icon."
     },
     {
       "slug": "humetc",
