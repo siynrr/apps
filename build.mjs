@@ -52,7 +52,7 @@ function header(up) {
 
 function footer(up) {
   return `<footer class="site">
-  <p class="made">Made With Care By <a href="${esc(site.owner_url)}">${esc(site.owner)}</a></p>
+  <p class="made">Made with care by <a href="${esc(site.owner_url)}">${esc(site.owner)}</a></p>
   <p class="fine"><a href="${esc(site.home_url)}">siynrr.me</a> · <a href="mailto:hello@siynrr.me">hello@siynrr.me</a></p>
 </footer>`;
 }
