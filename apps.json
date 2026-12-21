@@ -32,8 +32,8 @@
       "local_page": false,
       "download": {
         "label": "Download for Android",
-        "href": "https://humetc.app/download",
-        "note": "APK, Android 8 and up"
+        "href": "https://humetc.app/app/humetc-android.pkg",
+        "note": "APK, Android 7 or newer"
       },
       "home": {
         "label": "humetc.app",
