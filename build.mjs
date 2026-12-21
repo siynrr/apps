@@ -10,7 +10,23 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1.5A1.5 1.5 0 0 1 18.5 22h-13A1.5 1.5 0 0 1 4 20.5V19a1 1 0 0 1 1-1Z"/></svg>';
 const ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4Z"/></svg>';
 
-function head({ title, description, depth, ogImage, canonical, css }) {
+const SITE_FAVICONS = {
+  svg: 'assets/favicon.svg', ico: 'assets/favicon.ico',
+  png32: 'assets/favicon-32.png', png16: 'assets/favicon-16.png',
+  apple: 'assets/apple-touch-icon.png',
+};
+
+function faviconLinks(up, set = SITE_FAVICONS) {
+  const rows = [];
+  if (set.ico) rows.push(`<link rel="icon" href="${up}${set.ico}" sizes="any">`);
+  if (set.svg) rows.push(`<link rel="icon" type="image/svg+xml" href="${up}${set.svg}">`);
+  if (set.png32) rows.push(`<link rel="icon" type="image/png" sizes="32x32" href="${up}${set.png32}">`);
+  if (set.png16) rows.push(`<link rel="icon" type="image/png" sizes="16x16" href="${up}${set.png16}">`);
+  if (set.apple) rows.push(`<link rel="apple-touch-icon" href="${up}${set.apple}">`);
+  return rows.join('\n');
+}
+
+function head({ title, description, depth, ogImage, canonical, css, favicons = SITE_FAVICONS }) {
   const up = depth ? '../'.repeat(depth) : '';
   return `<!doctype html>
 <html lang="en">
@@ -21,11 +37,7 @@ function head({ title, description, depth, ogImage, canonical, css }) {
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="icon" href="${up}assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="${up}assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="${up}assets/favicon-16.png">
-<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
+${faviconLinks(up, favicons)}
 <link rel="stylesheet" href="${up}${css}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -43,7 +55,7 @@ function head({ title, description, depth, ogImage, canonical, css }) {
 function header(up) {
   return `<header class="site">
   <a class="brand" href="${up}./" aria-label="${esc(site.name)}, home">
-    <img class="mark" src="${up}${site.mark}" width="38" height="38" alt="" decoding="async">
+    <img class="mark" src="${up}${site.mark_small}" width="38" height="38" alt="" decoding="async">
     <span>${esc(site.name)}</span>
   </a>
   <nav><a href="${esc(site.home_url)}">siynrr.me</a></nav>
@@ -52,7 +64,7 @@ function header(up) {
 
 function footer(up) {
   return `<footer class="site">
-  <p class="made">Made with care by <a href="${esc(site.owner_url)}">${esc(site.owner)}</a></p>
+  <p class="made">Made With Care By <a href="${esc(site.owner_url)}">${esc(site.owner)}</a></p>
   <p class="fine"><a href="${esc(site.home_url)}">siynrr.me</a> · <a href="mailto:hello@siynrr.me">hello@siynrr.me</a></p>
 </footer>`;
 }
@@ -133,20 +145,22 @@ for (const app of data.apps) {
   if (!app.local_page) continue;
   const dir = new URL(`./${app.slug}/`, import.meta.url);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  const appShare = app.share_image ? `https://${site.domain}/${app.share_image}` : `https://${og}`;
   const page = `${head({
     title: `${app.name} — ${site.name}`,
     description: app.description,
     depth: 1,
-    ogImage: `https://${og}`,
+    ogImage: appShare,
     canonical: `https://${site.domain}/${app.slug}/`,
     css: 'assets/base.css',
+    favicons: app.favicon || SITE_FAVICONS,
   })}
 <body>
 <div class="wrap">
 ${header('../')}
 <main>
   <section class="hero app">
-    <img class="mark" src="../${esc(app.icon)}" width="104" height="104" alt="${esc(app.name)} icon" decoding="async">
+    <img class="mark" src="../${esc(app.page_icon || app.icon)}" width="104" height="104" alt="${esc(app.name)} icon" decoding="async">
     <div class="line"><h1>${esc(app.name)}</h1><span class="status">${esc(app.status)}</span></div>
     <p class="lede">${esc(app.description)}</p>
   </section>
