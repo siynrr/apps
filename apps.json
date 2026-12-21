@@ -84,8 +84,8 @@
     {
       "slug": "focusup",
       "name": "FocusUp",
-      "status": "Private build",
-      "state": "private",
+      "status": "Not released yet",
+      "state": "dev",
       "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
       "icon": "assets/icon-focusup.png",
       "icon_note": "Icon is a placeholder",
@@ -93,10 +93,34 @@
       "download": null,
       "home": null,
       "links": [],
-      "note": "Built for my own phone. Not published.",
+      "note": "Being rebuilt for everyone. Not released yet.",
       "page_icon": "assets/icon-focusup.png",
-      "shots": [],
-      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
+      "shots": [
+        {
+          "src": "assets/shots/focusup-1.png",
+          "line": "One budget across every app you block."
+        },
+        {
+          "src": "assets/shots/focusup-2.png",
+          "line": "The apps you chose, counted together."
+        },
+        {
+          "src": "assets/shots/focusup-3.png",
+          "line": "Exam day locks everything except study tools."
+        },
+        {
+          "src": "assets/shots/focusup-4.png",
+          "line": "Type a name, an app or a site."
+        },
+        {
+          "src": "assets/shots/focusup-5.png",
+          "line": "Six languages, four text sizes, everywhere."
+        }
+      ],
+      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards.",
+      "download_state": "Not open for download yet.",
+      "pending_heading": "Not released yet",
+      "pending": "FocusUp is being rebuilt as a public app. It is not released yet, and the download is not open."
     }
   ],
   "sites": {
