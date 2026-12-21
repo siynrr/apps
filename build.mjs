@@ -26,7 +26,7 @@ function faviconLinks(up, set = SITE_FAVICONS) {
   return rows.join('\n');
 }
 
-function head({ title, description, depth, ogImage, canonical, css, favicons = SITE_FAVICONS }) {
+function head({ title, description, depth, ogImage, canonical, css, favicons = SITE_FAVICONS, ogW = 1200, ogH = 630 }) {
   const up = depth ? '../'.repeat(depth) : '';
   return `<!doctype html>
 <html lang="en">
@@ -45,8 +45,8 @@ ${faviconLinks(up, favicons)}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(ogImage)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${ogW}">
+<meta property="og:image:height" content="${ogH}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(ogImage)}">
 </head>`;
@@ -154,6 +154,8 @@ for (const app of data.apps) {
     canonical: `https://${site.domain}/${app.slug}/`,
     css: 'assets/base.css',
     favicons: app.favicon || SITE_FAVICONS,
+    ogW: app.share_size ? app.share_size[0] : 1200,
+    ogH: app.share_size ? app.share_size[1] : 630,
   })}
 <body>
 <div class="wrap">
