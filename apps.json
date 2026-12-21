@@ -29,7 +29,11 @@
         "png32": "assets/jisro-favicon-32.png",
         "apple": "assets/jisro-favicon-180.png"
       },
-      "_note": "icon = the small optical cut for the timeline tile (52-64px). page_icon = the full-detail cut for the app page header (84-104px). They are deliberately different files; do not point the tile at page_icon."
+      "_note": "icon = the small optical cut for the timeline tile (52-64px). page_icon = the full-detail cut for the app page header (84-104px). They are deliberately different files; do not point the tile at page_icon.",
+      "share_size": [
+        512,
+        512
+      ]
     },
     {
       "slug": "humetc",
