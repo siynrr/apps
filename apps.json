@@ -33,7 +33,9 @@
       "share_size": [
         512,
         512
-      ]
+      ],
+      "shots": [],
+      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
     },
     {
       "slug": "humetc",
@@ -52,7 +54,9 @@
         "label": "humetc.app",
         "href": "https://humetc.app"
       },
-      "links": []
+      "links": [],
+      "shots": [],
+      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
     },
     {
       "slug": "focusup",
@@ -62,11 +66,14 @@
       "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
       "icon": "assets/icon-focusup.png",
       "icon_note": "Icon is a placeholder",
-      "local_page": false,
+      "local_page": true,
       "download": null,
       "home": null,
       "links": [],
-      "note": "Built for my own phone. Not published."
+      "note": "Built for my own phone. Not published.",
+      "page_icon": "assets/icon-focusup.png",
+      "shots": [],
+      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
     }
   ],
   "sites": {
