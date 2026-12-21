@@ -4,6 +4,7 @@ The home for every app: **app.siynrr.me**
 
 - `/` is the timeline of all apps, built from `apps.json`.
 - `/<slug>/` is an app's own page. Only apps with `"local_page": true` get one.
+- `/about/` and `/policies/` are static pages built by the same generator (`PAGES` in `build.mjs`).
 
 ## Adding an app
 
