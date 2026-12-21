@@ -120,7 +120,7 @@ function shots(app, up) {
   for (let i = 0; i < SHOT_SLOTS; i++) {
     const s = list[i];
     if (s && s.src) {
-      cards.push(`      <li class="shot"><img src="${up}${esc(s.src)}" width="1080" height="2340" alt="${esc(s.line || `${app.name} screenshot`)}" loading="lazy" decoding="async">${s.line ? `<p class="shot-line">${esc(s.line)}</p>` : ''}</li>`);
+      cards.push(`      <li class="shot"><img src="${up}${esc(s.src)}" width="1080" height="2340" alt="${esc(s.line || `${app.name} screenshot`)}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">${s.line ? `<p class="shot-line">${esc(s.line)}</p>` : ''}</li>`);
     } else {
       cards.push(`      <li class="shot empty"><div class="shot-void"><span>Screenshot coming</span></div></li>`);
     }
@@ -228,10 +228,10 @@ ${header('../')}
     <p class="lede">${esc(app.description)}</p>
   </section>
   <div class="actions app-actions">
-      ${actions(app, true) || `<span class="none">${app.state === 'private' ? 'No public download.' : 'No download yet.'}</span>`}
+      ${actions(app, true) || `<span class="none">${esc(app.download_state || (app.state === 'private' ? 'No public download.' : 'No download yet.'))}</span>`}
   </div>
 ${shots(app, '../')}
-  ${app.pending ? `<div class="pending"><h2>Not ready to download</h2><p>${esc(app.pending)}</p></div>` : ''}
+  ${app.pending ? `<div class="pending"><h2>${esc(app.pending_heading || 'Not ready to download')}</h2><p>${esc(app.pending)}</p></div>` : ''}
   <p class="back"><a href="../">← All apps</a></p>
 </main>
 ${footer('../')}
