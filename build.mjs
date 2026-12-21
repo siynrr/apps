@@ -107,6 +107,32 @@ function noteFor(app) {
   return `<p class="note">${clean.join('. ')}.</p>`;
 }
 
+// ---------- screenshot row ----------
+// Five swipeable cards per app page, no JavaScript: native horizontal scrolling with CSS scroll-snap.
+// ADDING IMAGES: put up to 5 entries in the app's "shots" array in apps.json (src + one short line).
+// Missing entries render as a deliberate empty slot, so the row is always SHOT_SLOTS wide and the
+// page never looks half-built. Do not add a carousel library and do not add JS for this: a focusable
+// scroll container already answers the keyboard, and the Policies page promises no JavaScript.
+const SHOT_SLOTS = 5;
+function shots(app, up) {
+  const list = Array.isArray(app.shots) ? app.shots.slice(0, SHOT_SLOTS) : [];
+  const cards = [];
+  for (let i = 0; i < SHOT_SLOTS; i++) {
+    const s = list[i];
+    if (s && s.src) {
+      cards.push(`      <li class="shot"><img src="${up}${esc(s.src)}" width="1080" height="2340" alt="${esc(s.line || `${app.name} screenshot`)}" loading="lazy" decoding="async">${s.line ? `<p class="shot-line">${esc(s.line)}</p>` : ''}</li>`);
+    } else {
+      cards.push(`      <li class="shot empty"><div class="shot-void"><span>Screenshot coming</span></div></li>`);
+    }
+  }
+  return `  <section class="shots-sec" aria-labelledby="shots-${esc(app.slug)}">
+    <h2 class="shots-head" id="shots-${esc(app.slug)}">Inside ${esc(app.name)}</h2>
+    <ul class="shots" tabindex="0" aria-label="${esc(app.name)} screenshots, ${SHOT_SLOTS} cards, scroll sideways">
+${cards.join('\n')}
+    </ul>
+  </section>`;
+}
+
 // ---------- other sites ----------
 // Data lives in apps.json under "sites". ADDING A SITE: one item in an existing group's items.
 // ADDING A GROUP: one object in sites.groups with a "label" and "items" — the label is the only
@@ -204,6 +230,7 @@ ${header('../')}
   <div class="actions app-actions">
       ${actions(app, true) || `<span class="none">${app.state === 'private' ? 'No public download.' : 'No download yet.'}</span>`}
   </div>
+${shots(app, '../')}
   ${app.pending ? `<div class="pending"><h2>Not ready to download</h2><p>${esc(app.pending)}</p></div>` : ''}
   <p class="back"><a href="../">← All apps</a></p>
 </main>
