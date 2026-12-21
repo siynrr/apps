@@ -107,6 +107,27 @@ function noteFor(app) {
   return `<p class="note">${clean.join('. ')}.</p>`;
 }
 
+// ---------- other sites ----------
+// Data lives in apps.json under "sites". ADDING A SITE: one item in an existing group's items.
+// ADDING A GROUP: one object in sites.groups with a "label" and "items" — the label is the only
+// style a group has, so a new group needs no new CSS or markup and cannot invent a fourth look.
+function sitesSection(s) {
+  if (!s || !Array.isArray(s.groups) || !s.groups.length) return '';
+  const groups = s.groups.map((g) => `  <div class="site-group">
+    <p class="site-label">${esc(g.label)}</p>
+    <ul class="site-list">
+${(g.items || []).map((it) => `      <li><a class="site-row" href="${esc(it.href)}" rel="noopener">
+        <span class="site-top"><span class="site-name">${esc(it.name)}</span><span class="site-arrow">${ARROW_ICON}</span></span>
+        <span class="site-line">${esc(it.line)}</span>
+      </a></li>`).join('\n')}
+    </ul>
+  </div>`).join('\n');
+  return `  <section class="sites" aria-labelledby="sites-heading">
+    <h2 class="sites-heading" id="sites-heading">${esc(s.heading)}</h2>
+${groups}
+  </section>`;
+}
+
 const og = `${site.domain.replace(/\/$/, '')}/assets/og.png`;
 const ogUrl = `https://${og}`;
 
@@ -145,6 +166,7 @@ ${data.apps.map((app) => `    <li class="state-${esc(app.state)}">
       </div>
     </li>`).join('\n')}
   </ul>
+${sitesSection(data.sites)}
 </main>
 ${footer('')}
 </div>
