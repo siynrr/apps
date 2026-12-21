@@ -210,15 +210,20 @@ const PAGES = [
     <p><strong>Jisro</strong> is a language app, still in development. It is built around the gaps in a day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.</p>
     <p><strong>HUMETC</strong> is live at <a href="https://humetc.app">humetc.app</a>. A text-only social app for people rather than bots: invite-only, a person approves every new member, and there is no feed built to keep you scrolling.</p>
     <p><strong>FocusUp</strong> is an anti-scroll app I built for my own phone and keep private. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.</p>
-    <p>The apps are free to use and Android first. This site has no accounts, no advertising and no analytics.</p>
+    <p>The apps are free to download and use, with the detail on each app's own page. Android first. This site has no accounts, no advertising and no analytics.</p>
     <p>My other work is at <a href="${GO}">Go.Siynrr.me</a>.</p>
   </div>`,
   },
+  // READ BEFORE ADDING ANYTHING TO THIS SITE: the Policies page below says there is no analytics,
+  // no tracking pixel, no cookie and no third-party script. If a script, tracker, embed or form is
+  // ever added, that page becomes a false claim in the owner's name. Update it, and its date, in the
+  // same change as the script. Do not ship the script without the page.
   {
     slug: 'policies',
     title: `Policies — ${site.name}`,
     description: 'What this site collects (nothing), what it stores, and what leaves it.',
     body: `
+  <!-- Adding analytics, a tracker, a cookie, a form or any third-party script makes this page false. Update this page and its date in the same change. -->
   <section class="page-head">
     <h1>Policies</h1>
     <p class="lede">What this site does with your visit. Last updated 21 December 2026.</p>
