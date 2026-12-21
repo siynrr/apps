@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0A0A0B"/>
+  <circle cx="190.0" cy="246.0" r="100.0" fill="none" stroke="#FFFFFF" stroke-width="38.0"/>
+    <path d="M86.9 186.5 L76.2 132.2 L130.5 142.9 Z" fill="#FFFFFF"/>
+    <circle cx="322.0" cy="266.0" r="81.0" fill="#0A0A0B"/>
+    <circle cx="322.0" cy="266.0" r="100.0" fill="none" stroke="#0A0A0B" stroke-width="52.0"/>
+    <path d="M425.1 325.5 L435.8 379.8 L381.5 369.1 Z" fill="#0A0A0B" stroke="#0A0A0B" stroke-width="14.0" stroke-linejoin="round"/>
+    <circle cx="322.0" cy="266.0" r="100.0" fill="none" stroke="#FFFFFF" stroke-width="38.0"/>
+    <path d="M425.1 325.5 L435.8 379.8 L381.5 369.1 Z" fill="#FFFFFF"/>
+    <circle cx="262.0" cy="264.0" r="90.0" fill="#FFFFFF"/>
+    <path d="M172.0 264.0 H352.0" stroke="#0A0A0B" stroke-width="3.2"/>
+    <ellipse cx="262.0" cy="310.8" rx="76.5" ry="10.8" fill="none" stroke="#0A0A0B" stroke-width="3.2"/>
+    <ellipse cx="262.0" cy="217.2" rx="76.5" ry="10.8" fill="none" stroke="#0A0A0B" stroke-width="3.2"/>
+    <ellipse cx="262.0" cy="264.0" rx="39.6" ry="90.0" fill="none" stroke="#0A0A0B" stroke-width="3.2"/>
+    <ellipse cx="262.0" cy="264.0" rx="72.0" ry="90.0" fill="none" stroke="#0A0A0B" stroke-width="3.2"/>
+    <path d="M199.0 298.0 L222.0 230.0 L245.0 298.0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M208.2 270.8 L235.8 270.8" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M300.0 230.0 L300.0 236.1" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M275.0 251.1 L325.0 251.1" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M305.0 255.8 L279.0 298.0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M292.0 264.0 L322.0 298.0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M199.0 298.0 L222.0 230.0 L245.0 298.0" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M208.2 270.8 L235.8 270.8" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M300.0 230.0 L300.0 236.1" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M275.0 251.1 L325.0 251.1" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M305.0 255.8 L279.0 298.0" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M292.0 264.0 L322.0 298.0" fill="none" stroke="#0A0A0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
