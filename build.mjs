@@ -1,6 +1,7 @@
 // SIYNRR Apps — static site generator.
 // Adding an app = add one entry to apps.json, then run: node build.mjs
-// Output: index.html, plus a page for every app with "local_page": true at /<slug>/index.html
+// Output: index.html, a page per app with "local_page": true at /<slug>/index.html,
+// plus the static pages listed in PAGES (about, policies).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync(new URL('./apps.json', import.meta.url), 'utf8'));
@@ -9,6 +10,9 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1.5A1.5 1.5 0 0 1 18.5 22h-13A1.5 1.5 0 0 1 4 20.5V19a1 1 0 0 1 1-1Z"/></svg>';
 const ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4Z"/></svg>';
+
+const GO = 'https://go.siynrr.me';
+const PAYPAL = 'https://paypal.me/siynrrr';
 
 const SITE_FAVICONS = {
   svg: 'assets/favicon.svg', ico: 'assets/favicon.ico',
@@ -58,14 +62,21 @@ function header(up) {
     <img class="mark" src="${up}${site.mark_small}" width="38" height="38" alt="" decoding="async">
     <span>${esc(site.name)}</span>
   </a>
-  <nav><a href="${esc(site.home_url)}">siynrr.me</a></nav>
+  <a class="btn ghost sm head-btn" href="${GO}">Go.Siynrr.me</a>
 </header>`;
 }
 
 function footer(up) {
   return `<footer class="site">
-  <p class="made">Made With Care By <a href="${esc(site.owner_url)}">${esc(site.owner)}</a></p>
-  <p class="fine"><a href="${esc(site.home_url)}">siynrr.me</a> · <a href="mailto:hello@siynrr.me">hello@siynrr.me</a></p>
+  <div class="foot-cta">
+    <a class="btn ghost sm" href="${GO}">Go.Siynrr.me</a>
+    <a class="btn sm" href="${PAYPAL}" rel="noopener">Support The Story</a>
+  </div>
+  <nav class="foot-nav" aria-label="Site">
+    <a href="${up}about/">About</a>
+    <a href="${up}policies/">Policies</a>
+  </nav>
+  <p class="made">Made With Care By <a href="${GO}">${esc(site.owner)}</a></p>
 </footer>`;
 }
 
@@ -90,19 +101,21 @@ function noteFor(app) {
   const bits = [];
   if (app.download && app.download.note) bits.push(app.download.note);
   if (app.note) bits.push(app.note);
-  if (app.icon_note) bits.push('Icon is a placeholder.');
+  if (app.icon_note) bits.push(app.icon_note);
   if (!bits.length) return '';
   const clean = bits.map((s) => esc(String(s).replace(/\.$/, '')));
   return `<p class="note">${clean.join('. ')}.</p>`;
 }
 
-// ---------- landing page ----------
 const og = `${site.domain.replace(/\/$/, '')}/assets/og.png`;
+const ogUrl = `https://${og}`;
+
+// ---------- landing page ----------
 const landing = `${head({
   title: `${site.name} — every app, in one place`,
   description: site.lede,
   depth: 0,
-  ogImage: `https://${og}`,
+  ogImage: ogUrl,
   canonical: `https://${site.domain}/`,
   css: 'assets/base.css',
 })}
@@ -145,7 +158,7 @@ for (const app of data.apps) {
   if (!app.local_page) continue;
   const dir = new URL(`./${app.slug}/`, import.meta.url);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  const appShare = app.share_image ? `https://${site.domain}/${app.share_image}` : `https://${og}`;
+  const appShare = app.share_image ? `https://${site.domain}/${app.share_image}` : ogUrl;
   const page = `${head({
     title: `${app.name} — ${site.name}`,
     description: app.description,
@@ -179,4 +192,90 @@ ${footer('../')}
 `;
   writeFileSync(new URL(`./${app.slug}/index.html`, import.meta.url), page);
 }
-console.log('built', data.apps.length, 'apps');
+
+// ---------- static pages ----------
+const PAGES = [
+  {
+    slug: 'about',
+    title: `About — ${site.name}`,
+    description: 'What this site is, who makes it, and what each app does.',
+    body: `
+  <section class="page-head">
+    <h1>About</h1>
+    <p class="lede">${esc(site.name)} is the home for the apps I build. This page says what they are and who makes them.</p>
+  </section>
+  <div class="prose">
+    <p>I'm Sameh Nassar, SIYNRR online. I work in business intelligence and strategic research, and the apps on this page are mine.</p>
+    <p>There are three of them today.</p>
+    <p><strong>Jisro</strong> is a language app, still in development. It is built around the gaps in a day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.</p>
+    <p><strong>HUMETC</strong> is live at <a href="https://humetc.app">humetc.app</a>. A text-only social app for people rather than bots: invite-only, a person approves every new member, and there is no feed built to keep you scrolling.</p>
+    <p><strong>FocusUp</strong> is an anti-scroll app I built for my own phone and keep private. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.</p>
+    <p>The apps are free to use and Android first. This site has no accounts, no advertising and no analytics.</p>
+    <p>My other work is at <a href="${GO}">Go.Siynrr.me</a>.</p>
+  </div>`,
+  },
+  {
+    slug: 'policies',
+    title: `Policies — ${site.name}`,
+    description: 'What this site collects (nothing), what it stores, and what leaves it.',
+    body: `
+  <section class="page-head">
+    <h1>Policies</h1>
+    <p class="lede">What this site does with your visit. Last updated 21 December 2026.</p>
+  </section>
+  <div class="prose">
+    <h2>What this site is</h2>
+    <p>${esc(site.name)} is a small set of static pages: HTML, CSS and images. There is no JavaScript on any page, no account to create, no form to fill in, no comment box, no newsletter and no advertising.</p>
+
+    <h2>What it collects</h2>
+    <p>Nothing. There is no analytics, no tracking pixel, no cookie set by this site and no profile built about you. Nothing you do here is recorded by it.</p>
+
+    <h2>What the host sees</h2>
+    <p>The pages are served by GitHub Pages, on GitHub's infrastructure, and the certificate is issued by Let's Encrypt. Like any web host, GitHub receives the technical request needed to serve a page, which can include your IP address and details of your browser, and handles that under GitHub's own privacy statement. The domain's DNS is at Namecheap. Neither company is controlled by this site.</p>
+
+    <h2>What leaves this site</h2>
+    <p>Some buttons take you somewhere else. Each place has its own rules, and none of them is this site:</p>
+    <ul>
+      <li><strong>Download for Android</strong> on HUMETC hands you a file from humetc.app.</li>
+      <li><strong>Go.Siynrr.me</strong> and the app links open my other sites.</li>
+      <li><strong>Support The Story</strong> opens PayPal. This site takes no payment, handles no card details and never sees them; PayPal does that under its own policies.</li>
+    </ul>
+
+    <h2>What it does not do</h2>
+    <p>No accounts, no email collection, no advertising, no selling of anything, no third-party fonts, scripts or images. Everything a page loads comes from this domain.</p>
+
+    <h2>Changes</h2>
+    <p>If any of this stops being true, this page will say so and the date at the top will change.</p>
+
+    <h2>Contact</h2>
+    <p>Through <a href="${GO}">Go.Siynrr.me</a>.</p>
+  </div>`,
+  },
+];
+
+for (const p of PAGES) {
+  const dir = new URL(`./${p.slug}/`, import.meta.url);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  const html = `${head({
+    title: p.title,
+    description: p.description,
+    depth: 1,
+    ogImage: ogUrl,
+    canonical: `https://${site.domain}/${p.slug}/`,
+    css: 'assets/base.css',
+  })}
+<body>
+<div class="wrap">
+${header('../')}
+<main>${p.body}
+  <p class="back"><a href="../">← All apps</a></p>
+</main>
+${footer('../')}
+</div>
+</body>
+</html>
+`;
+  writeFileSync(new URL(`./${p.slug}/index.html`, import.meta.url), html);
+}
+
+console.log('built', data.apps.length, 'apps and', PAGES.length, 'pages');
