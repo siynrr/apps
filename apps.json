@@ -1,0 +1,59 @@
+{
+  "site": {
+    "name": "SIYNRR Apps",
+    "domain": "app.siynrr.me",
+    "mark": "assets/mark-512.png",
+    "lede": "Every app I build, in one place. Android first, free to use. Download the build, or read what it does first.",
+    "owner": "SIYNRR",
+    "owner_url": "https://go.siynrr.me",
+    "home_url": "https://siynrr.me"
+  },
+  "apps": [
+    {
+      "slug": "jisro",
+      "name": "Jisro",
+      "status": "In development",
+      "state": "dev",
+      "description": "A language app for the gaps in your day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.",
+      "icon": "assets/icon-jisro.png",
+      "icon_note": "placeholder",
+      "local_page": true,
+      "download": null,
+      "home": null,
+      "pending": "The Android build is not finished. This page is the app's home, and it will hold the download the day it is ready."
+    },
+    {
+      "slug": "humetc",
+      "name": "HUMETC",
+      "status": "Live",
+      "state": "live",
+      "description": "A social app for people, not bots. Text-only posts, invite-only, no feed engineered to keep you scrolling, and a community that stays human.",
+      "icon": "assets/icon-humetc.png",
+      "local_page": false,
+      "download": {
+        "label": "Download for Android",
+        "href": "https://humetc.app/download",
+        "note": "APK, Android 8 and up"
+      },
+      "home": {
+        "label": "humetc.app",
+        "href": "https://humetc.app"
+      },
+      "links": []
+    },
+    {
+      "slug": "focusup",
+      "name": "FocusUp",
+      "status": "Private build",
+      "state": "private",
+      "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
+      "icon": "assets/icon-focusup.png",
+      "icon_note": "placeholder",
+      "local_page": false,
+      "download": null,
+      "home": null,
+      "links": [],
+      "note": "Built for my own phone. Not published."
+    }
+  ]
+}
