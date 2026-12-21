@@ -20,7 +20,7 @@
       "local_page": true,
       "download": null,
       "home": null,
-      "pending": "The Android build is not finished. This page is the app's home, and it will hold the download the day it is ready.",
+      "pending": "Jisro is a real app and English A1 is finished. The build is not open to the public yet; when it is, the download will be here.",
       "page_icon": "assets/icon-jisro.svg",
       "share_image": "assets/icon-jisro-share-512.png",
       "favicon": {
@@ -34,8 +34,31 @@
         512,
         512
       ],
-      "shots": [],
-      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
+      "shots": [
+        {
+          "src": "assets/shots/jisro-1.png",
+          "line": "Your whole English course, unit by unit."
+        },
+        {
+          "src": "assets/shots/jisro-2.png",
+          "line": "Learn each word inside a real sentence."
+        },
+        {
+          "src": "assets/shots/jisro-3.png",
+          "line": "Hear every sentence spoken out loud."
+        },
+        {
+          "src": "assets/shots/jisro-4.png",
+          "line": "Then say it yourself, at your pace."
+        },
+        {
+          "src": "assets/shots/jisro-5.png",
+          "line": "Read real passages at your level."
+        }
+      ],
+      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards.",
+      "download_state": "Not open for download yet.",
+      "pending_heading": "Download not open yet"
     },
     {
       "slug": "humetc",
