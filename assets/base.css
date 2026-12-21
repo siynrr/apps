@@ -126,3 +126,20 @@ footer.site a:not(.btn):hover,footer.site a:not(.btn):focus-visible{border-botto
   .foot-cta .btn{flex:1 1 100%}
   .head-btn{padding:8px 13px;font-size:12.5px}
 }
+
+/* other sites — driven by apps.json "sites"; a new group needs no new CSS */
+.sites{margin:44px 0 0}
+.sites-heading{font-size:20px;letter-spacing:-.012em;font-weight:750;margin:0}
+.site-group{margin:20px 0 0}
+.site-label{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin:0 0 4px}
+.site-list{list-style:none;margin:0;padding:0}
+.site-row{display:block;padding:13px 0;border-top:1px solid var(--hair);text-decoration:none;color:inherit}
+.site-list li:first-child .site-row{border-top:0}
+.site-top{display:flex;align-items:center;gap:8px}
+.site-name{font-weight:650;font-size:15.5px}
+.site-arrow{margin-left:auto;width:15px;height:15px;flex:0 0 auto;color:var(--ink2)}
+.site-arrow svg{width:15px;height:15px;fill:currentColor;display:block}
+.site-line{display:block;margin-top:2px;color:var(--ink2);font-size:14px;line-height:1.55}
+.site-row:hover .site-name{text-decoration:underline;text-underline-offset:3px}
+.site-row:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+@media (max-width:520px){.sites{margin-top:36px}}
