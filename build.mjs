@@ -111,7 +111,7 @@ ${data.apps.map((app) => `    <li class="state-${esc(app.state)}">
           <div class="line"><h2>${esc(app.name)}</h2><span class="status">${esc(app.status)}</span></div>
           <p class="desc">${esc(app.description)}</p>
           <div class="actions">
-      ${actions(app) || '<span class="none">No download yet.</span>'}
+      ${actions(app) || `<span class="none">${app.state === 'private' ? 'No public download.' : 'No download yet.'}</span>`}
           </div>
           ${noteFor(app)}
         </div>
@@ -149,7 +149,7 @@ ${header('../')}
     <p class="lede">${esc(app.description)}</p>
   </section>
   <div class="actions app-actions">
-      ${actions(app, true) || '<span class="none">No download yet.</span>'}
+      ${actions(app, true) || `<span class="none">${app.state === 'private' ? 'No public download.' : 'No download yet.'}</span>`}
   </div>
   ${app.pending ? `<div class="pending"><h2>Not ready to download</h2><p>${esc(app.pending)}</p></div>` : ''}
   <p class="back"><a href="../">← All apps</a></p>
