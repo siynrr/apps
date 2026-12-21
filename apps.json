@@ -61,7 +61,7 @@
       "state": "private",
       "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
       "icon": "assets/icon-focusup.png",
-      "icon_note": "placeholder",
+      "icon_note": "Icon is a placeholder",
       "local_page": false,
       "download": null,
       "home": null,
