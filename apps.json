@@ -61,6 +61,70 @@
       "pending_heading": "Download not open yet"
     },
     {
+      "slug": "ombrium",
+      "name": "Ombrium",
+      "status": "In development",
+      "state": "dev",
+      "description": "A black-and-white puzzle platformer: a small figure crossing a chapter of ledges, pits and hanging lights, with an echo that answers back.",
+      "icon": "assets/icon-ombrium.png",
+      "local_page": true,
+      "download": {
+        "label": "Coming soon on Android",
+        "disabled": true
+      },
+      "home": null,
+      "links": [
+        {
+          "label": "Join the Discord",
+          "href": "https://discord.gg/ZKfCpKHE8u"
+        }
+      ],
+      "note": "Built in Godot, plays offline on Android",
+      "page_icon": "assets/icon-ombrium-page.png",
+      "share_image": "assets/icon-ombrium-share-512.png",
+      "share_size": [
+        512,
+        512
+      ],
+      "shot_wide": true,
+      "_shots_note": "Landscape game captures, not phone screens: each entry carries its own w/h so the card keeps the frame's real shape. shot_wide adds the .wide class to the row; the portrait apps leave it off.",
+      "shots": [
+        {
+          "src": "assets/shots/ombrium-1.png",
+          "line": "The chapter opens on a ledge, under a wide grey sky.",
+          "w": 1280,
+          "h": 576
+        },
+        {
+          "src": "assets/shots/ombrium-2.png",
+          "line": "Rain, hanging lamps, and the way forward.",
+          "w": 1280,
+          "h": 576
+        },
+        {
+          "src": "assets/shots/ombrium-3.png",
+          "line": "A pit, a plank bridge, and the drop under it.",
+          "w": 1280,
+          "h": 576
+        },
+        {
+          "src": "assets/shots/ombrium-4.png",
+          "line": "The city, on a quiet stretch of the chapter.",
+          "w": 960,
+          "h": 540
+        },
+        {
+          "src": "assets/shots/ombrium-5.png",
+          "line": "Chapter I ends here. The next one is in build.",
+          "w": 960,
+          "h": 540
+        }
+      ],
+      "download_state": "Not open for download yet.",
+      "pending_heading": "Download not open yet",
+      "pending": "Ombrium is still in development. Chapter I is built and the next chapter is in build. It is built in Godot and plays offline on Android. When the game is finished the download will be here, and this page will hand you the same file."
+    },
+    {
       "slug": "humetc",
       "name": "HUMETC",
       "status": "Live",

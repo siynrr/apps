@@ -83,7 +83,14 @@ function footer(up) {
 function actions(app, onAppPage = false) {
   const out = [];
   if (app.download) {
-    out.push(`<a class="btn" href="${esc(app.download.href)}" rel="noopener">${DL_ICON}<span>${esc(app.download.label)}</span></a>`);
+    // A download that is not open yet renders as a disabled button in the same place the live
+    // one will sit, so the page shows where the file will be instead of hiding it. Turning it on
+    // later is removing "disabled" and adding the href in apps.json.
+    if (app.download.disabled) {
+      out.push(`<span class="btn is-disabled" aria-disabled="true">${DL_ICON}<span>${esc(app.download.label)}</span></span>`);
+    } else {
+      out.push(`<a class="btn" href="${esc(app.download.href)}" rel="noopener">${DL_ICON}<span>${esc(app.download.label)}</span></a>`);
+    }
   }
   if (app.local_page && !onAppPage) {
     out.push(`<a class="btn ghost" href="${esc(app.slug)}/">What it does${ARROW_ICON}</a>`);
@@ -120,14 +127,15 @@ function shots(app, up) {
   for (let i = 0; i < SHOT_SLOTS; i++) {
     const s = list[i];
     if (s && s.src) {
-      cards.push(`      <li class="shot"><img src="${up}${esc(s.src)}" width="1080" height="2340" alt="${esc(s.line || `${app.name} screenshot`)}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">${s.line ? `<p class="shot-line">${esc(s.line)}</p>` : ''}</li>`);
+      const w = s.w || 1080, h = s.h || 2340;
+      cards.push(`      <li class="shot"><img src="${up}${esc(s.src)}" width="${w}" height="${h}" alt="${esc(s.line || `${app.name} screenshot`)}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">${s.line ? `<p class="shot-line">${esc(s.line)}</p>` : ''}</li>`);
     } else {
       cards.push(`      <li class="shot empty"><div class="shot-void"><span>Screenshot coming</span></div></li>`);
     }
   }
   return `  <section class="shots-sec" aria-labelledby="shots-${esc(app.slug)}">
     <h2 class="shots-head" id="shots-${esc(app.slug)}">Inside ${esc(app.name)}</h2>
-    <ul class="shots" tabindex="0" aria-label="${esc(app.name)} screenshots, ${SHOT_SLOTS} cards, scroll sideways">
+    <ul class="shots${app.shot_wide ? ' wide' : ''}" tabindex="0" aria-label="${esc(app.name)} screenshots, ${SHOT_SLOTS} cards, scroll sideways">
 ${cards.join('\n')}
     </ul>
   </section>`;
@@ -255,8 +263,9 @@ const PAGES = [
   </section>
   <div class="prose">
     <p>I'm Sameh Nassar, SIYNRR online. I work in business intelligence and strategic research, and the apps on this page are mine.</p>
-    <p>There are three of them today.</p>
+    <p>There are four of them today.</p>
     <p><strong>Jisro</strong> is a language app, still in development. It is built around the gaps in a day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.</p>
+    <p><strong>Ombrium</strong> is a black-and-white puzzle platformer, still in development. A small figure crosses a chapter of ledges, pits and hanging lights, with an echo that answers back. It is built in Godot and plays offline on Android.</p>
     <p><strong>HUMETC</strong> is live at <a href="https://humetc.app">humetc.app</a>. A text-only social app for people rather than bots: invite-only, a person approves every new member, and there is no feed built to keep you scrolling.</p>
     <p><strong>FocusUp</strong> is an anti-scroll app, being rebuilt for everyone. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned. It is not released yet.</p>
     <p>The apps are free to download and use, with the detail on each app's own page. Android first. This site has no accounts, no advertising and no analytics.</p>
@@ -275,7 +284,7 @@ const PAGES = [
   <!-- Adding analytics, a tracker, a cookie, a form or any third-party script makes this page false. Update this page and its date in the same change. -->
   <section class="page-head">
     <h1>Policies</h1>
-    <p class="lede">What this site does with your visit. Last updated 21 December 2026.</p>
+    <p class="lede">What this site does with your visit. Last updated 24 December 2026.</p>
   </section>
   <div class="prose">
     <h2>What this site is</h2>
@@ -285,12 +294,13 @@ const PAGES = [
     <p>Nothing. There is no analytics, no tracking pixel, no cookie set by this site and no profile built about you. Nothing you do here is recorded by it.</p>
 
     <h2>What the host sees</h2>
-    <p>The pages are served by GitHub Pages, on GitHub's infrastructure, and the certificate is issued by Let's Encrypt. Like any web host, GitHub receives the technical request needed to serve a page, which can include your IP address and details of your browser, and handles that under GitHub's own privacy statement. The domain's DNS is at Namecheap. Neither company is controlled by this site.</p>
+    <p>The pages are served by Cloudflare Pages, on Cloudflare's infrastructure, and the certificate is issued by Let's Encrypt. Like any web host, Cloudflare receives the technical request needed to serve a page, which can include your IP address and details of your browser, and handles that under Cloudflare's own privacy statement. The domain's DNS is managed at Cloudflare as well. Cloudflare is not controlled by this site.</p>
 
     <h2>What leaves this site</h2>
     <p>Some buttons take you somewhere else. Each place has its own rules, and none of them is this site:</p>
     <ul>
       <li><strong>Download for Android</strong> on HUMETC hands you a file from humetc.app.</li>
+      <li><strong>Join the Discord</strong> on Ombrium opens an invite to the game's Discord server, which is Discord's service and not this one.</li>
       <li><strong>Go.Siynrr.me</strong> and the app links open my other sites.</li>
       <li><strong>Support The Story</strong> opens PayPal. This site takes no payment, handles no card details and never sees them; PayPal does that under its own policies.</li>
     </ul>
