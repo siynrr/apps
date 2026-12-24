@@ -68,6 +68,8 @@ h2{font-size:20px;line-height:1.25;letter-spacing:-.012em;font-weight:750;margin
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair)}
 .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.is-disabled{background:transparent;color:var(--ink2);border-color:var(--hair);cursor:default;opacity:.8}
+.btn.is-disabled:hover,.btn.is-disabled:active{opacity:.8;transform:none}
 .none{color:var(--ink2);font-size:14.5px}
 .note{color:var(--ink2);font-size:13px;margin:14px 0 0}
 .app-actions{margin:26px 0 0;gap:12px}
@@ -163,3 +165,8 @@ footer.site a:not(.btn):hover,footer.site a:not(.btn):focus-visible{border-botto
 .shot-void span{color:var(--ink2);font-size:13px;line-height:1.4}
 .shot-line{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 @media (max-width:520px){.shots-sec{margin-top:32px}.shot{flex-basis:64%}}
+
+/* wide row — landscape captures keep their own aspect ratio, same scroll-snap mechanics */
+.shots.wide .shot{flex:0 0 86%;max-width:520px}
+.shots.wide .shot img{aspect-ratio:auto;height:auto;border-radius:14px}
+@media (max-width:520px){.shots.wide .shot{flex-basis:88%}}
