@@ -324,22 +324,34 @@ footer a { color: var(--bar-strong); transition: color .15s ease; }
 footer a:hover { color: var(--bar-text); }
 
 /* ---------- donate ---------- */
-/* The menu opens upward, aligned to the button, so it never covers anything
-   under it. Where the browser supports anchor positioning the menu is tied to
-   the button; where it does not, it still opens upward from the lower half of
-   the screen and never runs off the top. */
-.donate { position: relative; display: inline-block; margin: 4px 0 70px; }
+/* A <details> whose menu opens upward, above the button and aligned to it, so it
+   covers nothing under the button and nothing appears under the finger that
+   opened it: a second, deliberate tap is what picks PayPal or InstaPay. */
+.donate {
+  position: relative;
+  display: inline-block;
+  margin: 4px 0 70px;
+}
+.donate-trigger {
+  cursor: pointer;
+  display: inline-block;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.donate-trigger::-webkit-details-marker { display: none; }
+.donate-trigger::marker { content: ''; }
+.donate[open] .donate-trigger { color: var(--ink); border-color: var(--ink); }
 .donate-menu {
   position: absolute;
   left: 0;
   bottom: calc(100% + 10px);
-  margin: 0;
-  padding: 6px 0;
   min-width: 180px;
+  padding: 6px 0;
   background: var(--bar-bg);
-  border: 0;
   color: var(--bar-text);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  z-index: 30;
 }
 .donate-menu a {
   display: block;
@@ -349,32 +361,16 @@ footer a:hover { color: var(--bar-text); }
   text-transform: uppercase;
   color: var(--bar-text);
 }
-.donate-menu a:hover,
-.donate-menu a:focus-visible { color: var(--bar-strong); background: #141414; outline: 0; }
-.donate-menu a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-
-@supports (position-anchor: --donate) {
-  .donate-trigger { anchor-name: --donate; }
-  .donate-menu {
-    position-anchor: --donate;
-    position-area: top span-right;
-    inset: auto;
-    margin: 0 0 10px 0;
-  }
+.donate-menu a:hover { color: var(--bar-strong); background: #141414; }
+.donate-menu a:focus-visible {
+  color: var(--bar-strong);
+  background: #141414;
+  outline: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-@supports not (position-anchor: --donate) {
-  .donate-menu { position: fixed; left: 20px; bottom: 96px; }
-}
-@supports not selector(:popover-open) {
-  .donate-trigger { display: none; }
-  .donate-menu {
-    display: block;
-    position: static;
-    background: none;
-    box-shadow: none;
-    padding: 0;
-  }
-  .donate-menu a { color: var(--bright); padding: 6px 0; }
+@media (max-width: 430px) {
+  .donate-menu { min-width: 160px; }
 }
 
 /* ---------- games index ---------- */

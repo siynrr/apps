@@ -17,6 +17,15 @@ const esc = (s = '') =>
 
 const GO = 'https://go.siynrr.me';
 
+// The stylesheet URL carries a hash of its own contents, so a phone that cached
+// last deploy's CSS asks for a URL it has never seen and gets the current file.
+const CSSV = (() => {
+  const css = readFileSync(new URL('./assets/base.css', import.meta.url), 'utf8');
+  let h = 5381;
+  for (let i = 0; i < css.length; i++) h = ((h * 33) ^ css.charCodeAt(i)) >>> 0;
+  return h.toString(36).slice(0, 8);
+})();
+
 // ---------- shell ----------
 function bar() {
   return `<nav class="bar">
@@ -63,7 +72,7 @@ function head({ title, description, canonical, ogImage = '/assets/img/og-site.jp
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/base.css?v=${CSSV}">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="en_US">
@@ -281,21 +290,21 @@ function appPage(app) {
 const umbraePage = appPage(umbrae);
 
 // ---------- donate ----------
-// One button that opens a small menu above it. No JavaScript: the menu is a
-// native popover, so the browser itself closes it on Escape or a click outside,
-// and the trigger is a real button that keyboard and screen readers reach. Where
-// the browser has no popover support the menu is shown as a plain list instead,
-// so the two ways to give are never hidden.
+// One button that opens a small menu above it, with no JavaScript. The open and
+// closed state is a plain <details>, which every browser has had for years, so
+// the menu always opens. Nothing inside the menu sits under the finger that
+// opened it, so opening can never choose an option by accident: the options take
+// a second, deliberate tap.
 function donateBlock() {
   const d = site.donate;
   if (!d || !d.providers || !d.providers.length) return '';
   const items = d.providers.map((p) =>
     `\n      <a href="${esc(p.href)}" rel="noopener"${p.newTab ? ' target="_blank"' : ''}>${esc(p.label)}</a>`).join('');
-  return `<div class="donate">
-    <button type="button" class="btn donate-trigger" popovertarget="donate-menu">${esc(d.label)}</button>
-    <div id="donate-menu" class="donate-menu" popover>${items}
+  return `<details class="donate">
+    <summary class="btn donate-trigger">${esc(d.label)}</summary>
+    <div class="donate-menu">${items}
     </div>
-  </div>`;
+  </details>`;
 }
 
 // ---------- about ----------
