@@ -23,7 +23,7 @@ function bar() {
   <div class="wrap">
     <a class="brand" href="/">${esc(site.name)}</a>
     <div class="item has-sub" tabindex="0">
-      <span>Games</span>
+      <a href="/games/">Games</a>
       <div class="sub">
         <a href="/umbrae">UMBRAE</a>
         <a href="https://humetc.app" rel="noopener">HUMETC</a>
@@ -39,14 +39,16 @@ function bar() {
 function footer() {
   return `<footer>
   <div class="wrap">
-    © 2026 SIYNRR. All rights reserved.<br>
-    Cairo, Egypt - <a href="/policies/">Policies</a>
+    <span>© 2026 SIYNRR. All rights reserved.</span>
+    <a href="/policies/">Policies</a>
   </div>
 </footer>`;
 }
 
-function head({ title, description, canonical, ogImage = '/assets/img/umbrae-ashfall.png' }) {
+function head({ title, description, canonical, ogImage = '/assets/img/og-site.jpg', ogImageAlt = 'SIYNRR Apps', ogType = 'website', jsonLd = '' }) {
   const origin = `https://${site.domain}`;
+  const image = `${origin}${ogImage}`;
+  const ld = jsonLd ? `\n<script type="application/ld+json">${jsonLd}</script>` : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -54,6 +56,7 @@ function head({ title, description, canonical, ogImage = '/assets/img/umbrae-ash
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -61,19 +64,27 @@ function head({ title, description, canonical, ogImage = '/assets/img/umbrae-ash
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/base.css">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${esc(ogType)}">
 <meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${origin}${esc(ogImage)}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogImageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${origin}${esc(ogImage)}">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${esc(ogImageAlt)}">${ld}
 </head>`;
 }
 
-function page({ title, description, canonical, ogImage, body }) {
-  return `${head({ title, description, canonical, ogImage })}
+function page({ title, description, canonical, ogImage, ogImageAlt, ogType, jsonLd, body }) {
+  return `${head({ title, description, canonical, ogImage, ogImageAlt, ogType, jsonLd })}
 <body>
 ${bar()}
 ${body}
@@ -88,12 +99,38 @@ const umbrae = bySlug.umbrae;
 const humetc = bySlug.humetc;
 
 // ---------- home ----------
+const siteLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `https://${site.domain}/#organization`,
+      name: 'SIYNRR',
+      url: GO,
+      logo: `https://${site.domain}/assets/icon-umbrae.png`,
+      description: 'SIYNRR makes small, free Android games and apps.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `https://${site.domain}/#website`,
+      name: site.name,
+      url: `https://${site.domain}/`,
+      inLanguage: 'en',
+      publisher: { '@id': `https://${site.domain}/#organization` },
+    },
+  ],
+});
+
 const home = page({
-  title: `${site.name} — every app, in one place`,
-  description: site.lede,
+  title: 'SIYNRR Apps — free Android games and apps',
+  description: 'UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app. Free Android downloads from SIYNRR, made by one person.',
   canonical: `https://${site.domain}/`,
+  ogImage: '/assets/img/og-site.jpg',
+  ogImageAlt: 'SIYNRR Apps: free Android games and apps, made by one person.',
+  jsonLd: siteLd,
   body: `<main>
   <div class="wrap">
+    <h1 class="sr-only">SIYNRR Apps: free Android games and apps</h1>
     <p class="intro">${esc(site.intro)}</p>
 
     <a class="wide" href="/umbrae">
@@ -166,15 +203,60 @@ ${shots.map((s) => `      <a href="${esc(s.src)}"><img src="${esc(s.src)}" alt="
     </div>`;
 }
 
+const umbraeLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'UMBRAE',
+  url: `https://${site.domain}/umbrae`,
+  description: 'UMBRAE is a free black-and-white climbing game for Android: ledges that end, rocks that fall, hands out of the walls, and arrows that turn to follow you. It plays offline, needs no account and keeps your progress on your phone.',
+  image: [
+    `https://${site.domain}/assets/img/umbrae-01-ashfall.jpg`,
+    `https://${site.domain}/assets/img/umbrae-03-ironworks.jpg`,
+    `https://${site.domain}/assets/img/umbrae-06-ossuary.jpg`,
+  ],
+  screenshot: [
+    `https://${site.domain}/assets/img/umbrae-01-ashfall.jpg`,
+    `https://${site.domain}/assets/img/umbrae-02-chalk.jpg`,
+    `https://${site.domain}/assets/img/umbrae-03-ironworks.jpg`,
+    `https://${site.domain}/assets/img/umbrae-04-glass.jpg`,
+    `https://${site.domain}/assets/img/umbrae-05-sump.jpg`,
+    `https://${site.domain}/assets/img/umbrae-06-ossuary.jpg`,
+    `https://${site.domain}/assets/img/umbrae-07-ossuary-x.jpg`,
+    `https://${site.domain}/assets/img/umbrae-08-death-card.jpg`,
+  ],
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Android 7 or newer',
+  gamePlatform: 'Android',
+  genre: 'Platformer',
+  inLanguage: 'en',
+  playMode: 'SinglePlayer',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: `https://${site.domain}/umbrae`,
+  },
+  downloadUrl: `https://${site.domain}/download/umbrae.apk`,
+  sameAs: ['https://siynrr.itch.io/umbrae'],
+  author: { '@type': 'Organization', name: 'SIYNRR', url: GO },
+  publisher: { '@type': 'Organization', name: 'SIYNRR', url: GO },
+});
+
 function appPage(app) {
   const extra = app.slug === 'umbrae'
     ? `<img class="ending" src="/assets/img/umbrae-ending.png" width="1440" height="810" alt="The floor 10,000 screen: the record, and the words you climbed ten thousand floors." loading="lazy">`
     : '';
+  const umbrae = app.slug === 'umbrae';
   return page({
-    title: `${app.name} — ${site.name}`,
-    description: app.description,
-    canonical: `https://${site.domain}/${app.slug}/`,
-    ogImage: app.slug === 'umbrae' ? '/assets/img/umbrae-ashfall.png' : '/assets/og.png',
+    title: umbrae ? 'UMBRAE — a free black-and-white climbing game for Android' : `${app.name} — coming to Android from SIYNRR`,
+    description: umbrae
+      ? 'A free black-and-white climbing game for Android: ledges that end, rocks that fall, hands out of the walls, arrows that follow you. Plays offline, no account.'
+      : app.description,
+    canonical: umbrae ? `https://${site.domain}/umbrae` : `https://${site.domain}/${app.slug}/`,
+    ogImage: umbrae ? '/assets/img/og-umbrae.jpg' : '/assets/og.png',
+    ogImageAlt: umbrae ? 'UMBRAE: a small figure on a stone ledge in a dark shaft.' : `${app.name}, from SIYNRR`,
+    jsonLd: umbrae ? umbraeLd : '',
     body: `<main>
   <div class="wrap">
     <h1 class="mark">${esc(app.name)}</h1>
@@ -204,7 +286,7 @@ const about = page({
   canonical: `https://${site.domain}/about/`,
   body: `<main>
   <div class="wrap prose">
-    <h2>About</h2>
+    <h1>About</h1>
     <p>${esc(site.name)} is the home for the apps I build. This page says what they are and who makes them.</p>
     <p>I'm Sameh Nassar, SIYNRR online. I work in business intelligence and strategic research, and the apps here are mine.</p>
     <p>There are two of them today.</p>
@@ -223,7 +305,7 @@ const policies = page({
   canonical: `https://${site.domain}/policies/`,
   body: `<main>
   <div class="wrap prose">
-    <h2>Policies</h2>
+    <h1>Policies</h1>
     <p class="stamp">What this site does with your visit. Last updated 30 December 2026.</p>
 
     <h2>What this site is</h2>
@@ -262,8 +344,33 @@ const notFound = page({
   canonical: `https://${site.domain}/`,
   body: `<main>
   <div class="wrap prose">
-    <h2>Not found</h2>
+    <h1>Not found</h1>
     <p>That page is not on this site. The apps are on <a href="/">the home page</a>.</p>
+  </div>
+</main>`,
+});
+
+// ---------- games index ----------
+const gamesList = data.apps.map((a) => {
+  const href = a.slug === 'humetc' ? 'https://humetc.app' : `/${a.slug === 'umbrae' ? 'umbrae' : a.slug + '/'}`;
+  const ext = a.slug === 'humetc' ? ' rel="noopener"' : '';
+  const meta = a.state === 'live' ? 'Out now' : a.status;
+  return `      <li><a href="${href}"${ext}><img src="${a.icon}" width="56" height="56" alt="" loading="lazy"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(meta)}</span></a></li>`;
+}).join('\n');
+
+const games = page({
+  title: 'Games — UMBRAE, HUMETC and what is coming next',
+  description: 'Everything SIYNRR makes for Android: UMBRAE, a black-and-white climbing game out now; HUMETC, a text-only social app; and Jisro and FocusUp, still in development.',
+  canonical: `https://${site.domain}/games/`,
+  body: `<main>
+  <div class="wrap prose">
+    <h1>Games</h1>
+    <p class="stamp">Small, free Android apps, made by one person. No account, no ads.</p>
+  </div>
+  <div class="wrap">
+    <ul class="gamelist">
+${gamesList}
+    </ul>
   </div>
 </main>`,
 });
@@ -285,18 +392,21 @@ write('./jisro/index.html', appPage(bySlug.jisro));
 write('./focusup/index.html', appPage(bySlug.focusup));
 write('./about/index.html', about);
 write('./policies/index.html', policies);
+write('./games/index.html', games);
 write('./404.html', notFound);
 
+const LASTMOD = '2026-12-30';
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://${site.domain}/</loc><priority>1.0</priority></url>
-  <url><loc>https://${site.domain}/umbrae</loc><priority>0.9</priority></url>
-  <url><loc>https://${site.domain}/jisro/</loc><priority>0.6</priority></url>
-  <url><loc>https://${site.domain}/focusup/</loc><priority>0.6</priority></url>
-  <url><loc>https://${site.domain}/about/</loc><priority>0.6</priority></url>
-  <url><loc>https://${site.domain}/policies/</loc><priority>0.5</priority></url>
+  <url><loc>https://${site.domain}/</loc><lastmod>${LASTMOD}</lastmod><priority>1.0</priority></url>
+  <url><loc>https://${site.domain}/umbrae</loc><lastmod>${LASTMOD}</lastmod><priority>0.9</priority></url>
+  <url><loc>https://${site.domain}/games/</loc><lastmod>${LASTMOD}</lastmod><priority>0.7</priority></url>
+  <url><loc>https://${site.domain}/about/</loc><lastmod>${LASTMOD}</lastmod><priority>0.6</priority></url>
+  <url><loc>https://${site.domain}/jisro/</loc><lastmod>${LASTMOD}</lastmod><priority>0.5</priority></url>
+  <url><loc>https://${site.domain}/focusup/</loc><lastmod>${LASTMOD}</lastmod><priority>0.5</priority></url>
+  <url><loc>https://${site.domain}/policies/</loc><lastmod>${LASTMOD}</lastmod><priority>0.4</priority></url>
 </urlset>
 `;
 writeFileSync(new URL('./sitemap.xml', import.meta.url), sitemap);
 
-console.log('built: home, umbrae (slashless + folder), about, policies, 404, sitemap');
+console.log('built: home, umbrae (slashless + folder), games, about, policies, 404, sitemap');

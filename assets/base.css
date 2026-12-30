@@ -28,6 +28,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -68,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
   align-items: center;
   height: 67px;
 }
-.bar a { color: var(--bar-text); transition: color .15s ease; }
+.bar a { color: var(--bar-text); transition: color .15s ease; white-space: nowrap; }
 .bar a:hover { color: var(--bar-strong); }
 .bar .brand { color: var(--bar-strong); margin-right: 26px; }
 .bar .item { position: relative; padding: 22px 10px 22px 0; margin-right: 10px; }
@@ -90,8 +98,31 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
   font-size: 17px;
 }
 
+@media (max-width: 640px) {
+  .bar { font-size: 14px; letter-spacing: 0; }
+  .bar .wrap { height: 58px; }
+  .bar .brand { margin-right: 12px; }
+  .bar .item { padding: 20px 7px 20px 0; margin-right: 0; }
+  .bar .right { font-size: 12.5px; }
+  main { padding-top: 88px; }
+}
+@media (max-width: 430px) {
+  .wrap { padding: 0 14px; }
+  .bar { font-size: 12px; }
+  .bar .brand { margin-right: 7px; }
+  .bar .item { padding-right: 4px; }
+  .bar .right { font-size: 11.5px; }
+}
+@media (max-width: 345px) {
+  .wrap { padding: 0 10px; }
+  .bar { font-size: 11px; }
+  .bar .brand { margin-right: 6px; }
+  .bar .item { padding-right: 3px; }
+  .bar .right { font-size: 10.5px; }
+}
+
 /* ---------- page ---------- */
-main { padding-top: 100px; }
+main { padding-top: 100px; flex: 1 0 auto; }
 
 .intro {
   font-size: 16px;
@@ -274,15 +305,59 @@ h2 {
 
 /* ---------- foot ---------- */
 footer {
-  font-size: 14px;
-  letter-spacing: .4px;
-  color: var(--text);
-  margin-bottom: 70px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+  background: var(--bar-bg);
+  color: var(--bar-text);
+  font-size: 15px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  padding: 24px 0;
 }
-footer a { color: var(--bright); }
-footer a:hover { color: var(--white); }
+footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--bar-strong); transition: color .15s ease; }
+footer a:hover { color: var(--bar-text); }
+
+/* ---------- games index ---------- */
+.gamelist { list-style: none; margin: 0 0 70px; padding: 0; }
+.gamelist li { border-top: 1px solid var(--rule); }
+.gamelist li:last-child { border-bottom: 1px solid var(--rule); }
+.gamelist a { display: flex; align-items: center; gap: 20px; padding: 20px 0; }
+.gamelist a:hover .nm { opacity: .6; }
+.gamelist img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.gamelist .nm {
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bright);
+  transition: opacity .15s ease;
+}
+.gamelist .meta {
+  margin-left: auto;
+  font-size: 13px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .gamelist .meta { font-size: 11px; }
+}
+
+/* visually hidden, still read by search engines and screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 
 /* ---------- in development ---------- */

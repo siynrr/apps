@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://app.siynrr.me/</loc><priority>1.0</priority></url>
-  <url><loc>https://app.siynrr.me/umbrae</loc><priority>0.9</priority></url>
-  <url><loc>https://app.siynrr.me/jisro/</loc><priority>0.6</priority></url>
-  <url><loc>https://app.siynrr.me/focusup/</loc><priority>0.6</priority></url>
-  <url><loc>https://app.siynrr.me/about/</loc><priority>0.6</priority></url>
-  <url><loc>https://app.siynrr.me/policies/</loc><priority>0.5</priority></url>
+  <url><loc>https://app.siynrr.me/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://app.siynrr.me/umbrae</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://app.siynrr.me/games/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://app.siynrr.me/about/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://app.siynrr.me/jisro/</loc><lastmod>2026-12-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://app.siynrr.me/focusup/</loc><lastmod>2026-12-30</lastmod><priority>0.5</priority></url>
+  <url><loc>https://app.siynrr.me/policies/</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
 </urlset>
