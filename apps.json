@@ -2,127 +2,26 @@
   "site": {
     "name": "SIYNRR Apps",
     "domain": "app.siynrr.me",
-    "mark": "assets/mark-512.png",
-    "lede": "Every app I build, in one place. Android first, free to use. Download the build, or read what it does first.",
     "owner": "SIYNRR",
     "owner_url": "https://go.siynrr.me",
-    "home_url": "https://siynrr.me",
-    "mark_small": "assets/mark-flat.svg"
+    "lede": "UMBRAE and HUMETC, the two apps SIYNRR makes.",
+    "intro": "SIYNRR makes small, free apps for Android. Two are out today: UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app for people rather than bots."
   },
   "apps": [
     {
-      "slug": "jisro",
-      "name": "Jisro",
-      "status": "In development",
-      "state": "dev",
-      "description": "A language app for the gaps in your day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.",
-      "icon": "assets/icon-jisro-tile.svg",
-      "local_page": true,
-      "download": null,
-      "home": null,
-      "pending": "Jisro is a real app and English A1 is finished. The build is not open to the public yet; when it is, the download will be here.",
-      "page_icon": "assets/icon-jisro.svg",
-      "share_image": "assets/icon-jisro-share-512.png",
-      "favicon": {
-        "svg": "assets/jisro-favicon.svg",
-        "ico": "assets/jisro-favicon.ico",
-        "png32": "assets/jisro-favicon-32.png",
-        "apple": "assets/jisro-favicon-180.png"
-      },
-      "_note": "icon = the small optical cut for the timeline tile (52-64px). page_icon = the full-detail cut for the app page header (84-104px). They are deliberately different files; do not point the tile at page_icon.",
-      "share_size": [
-        512,
-        512
-      ],
-      "shots": [
-        {
-          "src": "assets/shots/jisro-1.png",
-          "line": "Your whole English course, unit by unit."
-        },
-        {
-          "src": "assets/shots/jisro-2.png",
-          "line": "Learn each word inside a real sentence."
-        },
-        {
-          "src": "assets/shots/jisro-3.png",
-          "line": "Hear every sentence spoken out loud."
-        },
-        {
-          "src": "assets/shots/jisro-4.png",
-          "line": "Then say it yourself, at your pace."
-        },
-        {
-          "src": "assets/shots/jisro-5.png",
-          "line": "Read real passages at your level."
-        }
-      ],
-      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards.",
-      "download_state": "Not open for download yet.",
-      "pending_heading": "Download not open yet"
-    },
-    {
-      "slug": "ombrium",
-      "name": "Ombrium",
-      "status": "In development",
-      "state": "dev",
-      "description": "A black-and-white puzzle platformer: a small figure crossing a chapter of ledges, pits and hanging lights, with an echo that answers back.",
-      "icon": "assets/icon-ombrium.png",
-      "local_page": true,
+      "slug": "umbrae",
+      "name": "UMBRAE",
+      "status": "Live",
+      "state": "live",
+      "description": "UMBRAE is a black-and-white climb for Android: ledges that end, rocks that fall, hands out of the walls, and arrows that turn to follow you.",
+      "body": "UMBRAE is a climb. One small figure, a shaft that keeps going down into the dark, and floors that get harder the deeper you go: ledges that end, rocks that fall, hands out of the walls, and arrows that turn to follow you. Coins buy you out of trouble. Your best floor, your runs and your deaths stay on your phone. It plays offline, needs no account, and asks for nothing.",
+      "requirements": "Android 7 or newer. Plays in landscape. Offline. No account. Free.",
+      "icon": "/assets/icon-umbrae.png",
       "download": {
-        "label": "Coming soon on Android",
-        "disabled": true
-      },
-      "home": null,
-      "links": [
-        {
-          "label": "Join the Discord",
-          "href": "https://discord.gg/ZKfCpKHE8u"
-        }
-      ],
-      "note": "Built in Godot, plays offline on Android",
-      "page_icon": "assets/icon-ombrium-page.png",
-      "share_image": "assets/icon-ombrium-share-512.png",
-      "share_size": [
-        512,
-        512
-      ],
-      "shot_wide": true,
-      "_shots_note": "Landscape game captures, not phone screens: each entry carries its own w/h so the card keeps the frame's real shape. shot_wide adds the .wide class to the row; the portrait apps leave it off.",
-      "shots": [
-        {
-          "src": "assets/shots/ombrium-1.png",
-          "line": "The chapter opens on a ledge, under a wide grey sky.",
-          "w": 1280,
-          "h": 576
-        },
-        {
-          "src": "assets/shots/ombrium-2.png",
-          "line": "Rain, hanging lamps, and the way forward.",
-          "w": 1280,
-          "h": 576
-        },
-        {
-          "src": "assets/shots/ombrium-3.png",
-          "line": "A pit, a plank bridge, and the drop under it.",
-          "w": 1280,
-          "h": 576
-        },
-        {
-          "src": "assets/shots/ombrium-4.png",
-          "line": "The city, on a quiet stretch of the chapter.",
-          "w": 960,
-          "h": 540
-        },
-        {
-          "src": "assets/shots/ombrium-5.png",
-          "line": "Chapter I ends here. The next one is in build.",
-          "w": 960,
-          "h": 540
-        }
-      ],
-      "download_state": "Not open for download yet.",
-      "pending_heading": "Download not open yet",
-      "pending": "Ombrium is still in development. Chapter I is built and the next chapter is in build. It is built in Godot and plays offline on Android. When the game is finished the download will be here, and this page will hand you the same file."
+        "label": "Android",
+        "href": "/download/umbrae.apk",
+        "note": "APK, Android 7+"
+      }
     },
     {
       "slug": "humetc",
@@ -130,106 +29,16 @@
       "status": "Live",
       "state": "live",
       "description": "A social app for people, not bots. Text-only posts, invite-only, no feed engineered to keep you scrolling, and a community that stays human.",
-      "icon": "assets/icon-humetc.png",
-      "local_page": false,
-      "download": {
-        "label": "Download for Android",
-        "href": "https://humetc.app/app/humetc-android.pkg",
-        "note": "APK, Android 7 or newer"
-      },
+      "icon": "/assets/icon-humetc.png",
       "home": {
         "label": "humetc.app",
         "href": "https://humetc.app"
       },
-      "links": [],
-      "shots": [],
-      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards."
-    },
-    {
-      "slug": "focusup",
-      "name": "FocusUp",
-      "status": "Not released yet",
-      "state": "dev",
-      "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
-      "icon": "assets/icon-focusup-256.png",
-      "local_page": true,
-      "download": null,
-      "home": null,
-      "links": [],
-      "note": "Being rebuilt for everyone. Not released yet.",
-      "page_icon": "assets/icon-focusup.png",
-      "shots": [
-        {
-          "src": "assets/shots/focusup-1.png",
-          "line": "One budget across every app you block."
-        },
-        {
-          "src": "assets/shots/focusup-2.png",
-          "line": "The apps you chose, counted together."
-        },
-        {
-          "src": "assets/shots/focusup-3.png",
-          "line": "Exam day locks everything except study tools."
-        },
-        {
-          "src": "assets/shots/focusup-4.png",
-          "line": "Type a name, an app or a site."
-        },
-        {
-          "src": "assets/shots/focusup-5.png",
-          "line": "Six languages, four text sizes, everywhere."
-        }
-      ],
-      "_shots_note": "Up to 5 entries: {\"src\": \"assets/shots/<slug>-1.png\", \"line\": \"one short English line\"}. 1080x2340 PNG, no device frame, no text baked in. Missing entries render as deliberate empty slots; the row is always 5 cards.",
-      "download_state": "Not open for download yet.",
-      "pending_heading": "Not released yet",
-      "pending": "FocusUp is being rebuilt as a public app. It is not released yet, and the download is not open."
-    }
-  ],
-  "sites": {
-    "heading": "Other places I build",
-    "_note": "ADDING A SITE: add one item to an existing group's items. ADDING A GROUP: add {\"label\": \"...\", \"items\": [...]} to groups. The label is the only style a group has, so a new group needs no new CSS or markup. Groups render in array order. Every href here is checked live; do not add a site that is parked, for sale or unreachable.",
-    "groups": [
-      {
-        "label": "Tools",
-        "items": [
-          {
-            "name": "ai.siynrr.me",
-            "href": "https://ai.siynrr.me/",
-            "line": "SIYNRR AI, a free AI assistant for questions, code and images."
-          },
-          {
-            "name": "cheat.siynrr.me",
-            "href": "https://cheat.siynrr.me/",
-            "line": "CheatRef, a library of AI prompts and commands."
-          },
-          {
-            "name": "ghostools.com",
-            "href": "https://www.ghostools.com/",
-            "line": "GhosTools, 84 practical tools for work and everyday tasks."
-          }
-        ]
-      },
-      {
-        "label": "Reading, listening and downloads",
-        "items": [
-          {
-            "name": "forbis.siynrr.me",
-            "href": "https://forbis.siynrr.me/",
-            "line": "Forbis Journal, an independent business and markets publication."
-          },
-          {
-            "name": "pod.siynrr.me",
-            "href": "https://pod.siynrr.me/",
-            "line": "Podbonds, an independent podcast on ideas and perspectives."
-          },
-          {
-            "name": "shop.siynrr.me",
-            "href": "https://shop.siynrr.me/",
-            "line": "BlackFrame, digital downloads: planners, templates and kits."
-          }
-        ]
+      "download": {
+        "label": "Download for Android",
+        "href": "https://humetc.app/app/humetc-android.pkg",
+        "note": "APK, Android 7 or newer"
       }
-    ]
-  }
+    }
+  ]
 }
