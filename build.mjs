@@ -111,41 +111,72 @@ const home = page({
         <span class="cap">HUMETC</span>
       </a>
     </div>
+
+    <div class="dev-wrap">
+      <h2>In development</h2>
+      <div class="dev">
+        <a class="tile" href="/jisro/">
+          <img src="/assets/icon-jisro-tile.svg" width="44" height="44" alt="">
+          <span><span class="nm">Jisro</span><span class="st">Not open for download yet</span></span>
+        </a>
+        <a class="tile" href="/focusup/">
+          <img src="/assets/icon-focusup-256.png" width="44" height="44" alt="">
+          <span><span class="nm">FocusUp</span><span class="st">Not released yet</span></span>
+        </a>
+      </div>
+    </div>
   </div>
 </main>`,
 });
 
-// ---------- the game page ----------
-const umbraeBody = `<main>
-  <div class="wrap">
-    <h1 class="mark">UMBRAE</h1>
-
-    <h2>Download UMBRAE:</h2>
+// ---------- app pages ----------
+function downloadRow(app) {
+  if (app.download) {
+    return `<h2>Download ${esc(app.name)}:</h2>
     <div class="row">
-      <a class="btn" href="${esc(umbrae.download.href)}" rel="noopener">Android<small>${esc(umbrae.download.note)}</small></a>
-    </div>
+      <a class="btn" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>
+    </div>`;
+  }
+  return `<h2>Download ${esc(app.name)}:</h2>
+    <div class="row"><span class="notyet">${esc(app.requirements)}</span></div>`;
+}
 
-    <p class="body-text">${umbrae.body}</p>
+function shotRow(app) {
+  const shots = (app.shots || []).slice(0, 5);
+  if (!shots.length) return '';
+  return `<div class="shots n${shots.length}">
+${shots.map((src, i) => `      <a href="${esc(src)}"><img src="${esc(src)}" alt="${esc(app.name)} screenshot ${i + 1}" loading="lazy"></a>`).join('\n')}
+    </div>`;
+}
 
-    <div class="shots">
-      <a href="/assets/img/umbrae-ashfall.png"><img src="/assets/img/umbrae-ashfall.png" width="1440" height="810" alt="Floor 14, Ashfall: a ledge, a saw above, spikes below." loading="lazy"></a>
-      <a href="/assets/img/umbrae-darkv-1.png"><img src="/assets/img/umbrae-darkv-1.png" width="1440" height="810" alt="Floor 4,000, The Dark V." loading="lazy"></a>
-      <a href="/assets/img/umbrae-darkv-2.png"><img src="/assets/img/umbrae-darkv-2.png" width="1440" height="810" alt="Floor 4,200, with a saw and spikes in frame." loading="lazy"></a>
-    </div>
+function appPage(app) {
+  const extra = app.slug === 'umbrae'
+    ? `<img class="ending" src="/assets/img/umbrae-ending.png" width="1440" height="810" alt="The floor 10,000 screen: the record, and the words you climbed ten thousand floors." loading="lazy">`
+    : '';
+  return page({
+    title: `${app.name} — ${site.name}`,
+    description: app.description,
+    canonical: `https://${site.domain}/${app.slug}/`,
+    ogImage: app.slug === 'umbrae' ? '/assets/img/umbrae-ashfall.png' : '/assets/og.png',
+    body: `<main>
+  <div class="wrap">
+    <h1 class="mark">${esc(app.name)}</h1>
 
-    <img class="ending" src="/assets/img/umbrae-ending.png" width="1440" height="810" alt="The floor 10,000 screen: the record, and the words you climbed ten thousand floors." loading="lazy">
+    ${downloadRow(app)}
 
-    <p class="req">${esc(umbrae.requirements)}</p>
+    <p class="body-text">${app.body}</p>
+
+    ${shotRow(app)}
+
+    ${extra}
+
+    <p class="req">${esc(app.requirements)}</p>
   </div>
-</main>`;
+</main>`,
+  });
+}
 
-const umbraePage = page({
-  title: `UMBRAE — ${site.name}`,
-  description: umbrae.description,
-  canonical: `https://${site.domain}/umbrae`,
-  ogImage: '/assets/img/umbrae-ashfall.png',
-  body: umbraeBody,
-});
+const umbraePage = appPage(umbrae);
 
 // ---------- about ----------
 const about = page({
@@ -231,6 +262,8 @@ function write(path, html) {
 write('./index.html', home);
 write('./umbrae.html', umbraePage);
 write('./umbrae/index.html', umbraePage);
+write('./jisro/index.html', appPage(bySlug.jisro));
+write('./focusup/index.html', appPage(bySlug.focusup));
 write('./about/index.html', about);
 write('./policies/index.html', policies);
 write('./404.html', notFound);
@@ -239,6 +272,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://${site.domain}/</loc><priority>1.0</priority></url>
   <url><loc>https://${site.domain}/umbrae</loc><priority>0.9</priority></url>
+  <url><loc>https://${site.domain}/jisro/</loc><priority>0.6</priority></url>
+  <url><loc>https://${site.domain}/focusup/</loc><priority>0.6</priority></url>
   <url><loc>https://${site.domain}/about/</loc><priority>0.6</priority></url>
   <url><loc>https://${site.domain}/policies/</loc><priority>0.5</priority></url>
 </urlset>

@@ -182,10 +182,11 @@ h2 {
 
 .shots {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-bottom: 40px;
 }
+.shots.n3 { grid-template-columns: repeat(3, 1fr); }
+.shots.n5 { grid-template-columns: repeat(5, 1fr); }
 .shots a { display: block; }
 
 .req {
@@ -228,6 +229,44 @@ footer {
 footer a { color: var(--bright); }
 footer a:hover { color: var(--white); }
 
+
+/* ---------- in development ---------- */
+.dev-wrap { margin-bottom: 70px; }
+.dev-wrap h2 { color: var(--ink); font-size: 16px; }
+.dev { display: flex; gap: 18px; }
+.dev .tile {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--panel);
+  padding: 20px;
+}
+.dev .tile img { width: 44px; height: 44px; }
+.dev .tile .nm {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--bright);
+}
+.dev .tile .st {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: .4px;
+  color: var(--ink);
+}
+.notyet {
+  display: inline-block;
+  border: 1px solid #262626;
+  padding: 16px 30px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
   .bar { font-size: 16px; }
@@ -245,12 +284,14 @@ footer a:hover { color: var(--white); }
   .intro { font-size: 15px; padding-bottom: 34px; }
   .banner .cap { font-size: 16px; letter-spacing: 2px; padding: 10px 0 8px; }
   .two { flex-direction: column; gap: 12px; }
+  .dev { flex-direction: column; gap: 12px; }
+  .notyet { font-size: 14px; padding: 13px 20px; }
   .two .tile .cap { font-size: 15px; letter-spacing: 2px; }
   .two .tile.panel img { width: 64px; height: 64px; }
   .mark { font-size: 38px; letter-spacing: 8px; margin-bottom: 28px; }
   h2 { font-size: 17px; }
   .body-text, .prose p, .prose li { font-size: 15px; }
   .btn { padding: 13px 20px; font-size: 14px; letter-spacing: 1.5px; }
-  .shots { grid-template-columns: 1fr; }
+  .shots.n3, .shots.n5 { grid-template-columns: 1fr; }
   footer { margin-bottom: 40px; }
 }

@@ -21,7 +21,12 @@
         "label": "Android",
         "href": "/download/umbrae.apk",
         "note": "APK, Android 7+"
-      }
+      },
+      "shots": [
+        "/assets/img/umbrae-ashfall.png",
+        "/assets/img/umbrae-darkv-1.png",
+        "/assets/img/umbrae-darkv-2.png"
+      ]
     },
     {
       "slug": "humetc",
@@ -39,6 +44,42 @@
         "href": "https://humetc.app/app/humetc-android.pkg",
         "note": "APK, Android 7 or newer"
       }
+    },
+    {
+      "slug": "jisro",
+      "name": "Jisro",
+      "status": "In development",
+      "state": "dev",
+      "description": "A language app for the gaps in your day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them.",
+      "body": "Jisro is a language app built around the gaps in a day: picture puzzles, a word bank you build yourself, and short lessons with review that keeps them. English A1 is finished. The build is not open to the public yet; when it is, the download will be on this page.",
+      "requirements": "Not open for download yet.",
+      "icon": "/assets/icon-jisro-tile.svg",
+      "download": null,
+      "shots": [
+        "/assets/shots/jisro-1.png",
+        "/assets/shots/jisro-2.png",
+        "/assets/shots/jisro-3.png",
+        "/assets/shots/jisro-4.png",
+        "/assets/shots/jisro-5.png"
+      ]
+    },
+    {
+      "slug": "focusup",
+      "name": "FocusUp",
+      "status": "Not released yet",
+      "state": "dev",
+      "description": "A wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned.",
+      "body": "FocusUp is a wall against your own scrolling. Tracked apps count from the first second, stop at an hour a day, and the extra half hour has to be earned. It is being rebuilt as a public app and is not released yet, so there is no download to offer.",
+      "requirements": "Not released yet.",
+      "icon": "/assets/icon-focusup-256.png",
+      "download": null,
+      "shots": [
+        "/assets/shots/focusup-1.png",
+        "/assets/shots/focusup-2.png",
+        "/assets/shots/focusup-3.png",
+        "/assets/shots/focusup-4.png",
+        "/assets/shots/focusup-5.png"
+      ]
     }
   ]
 }
