@@ -56,11 +56,14 @@
           "alt": "UMBRAE: the card after a run, with floor, height, time and coins."
         }
       ],
-      "alsoOn": {
-        "label": "itch.io",
-        "href": "https://siynrr.itch.io/umbrae",
-        "note": "Same free game"
-      },
+      "stores": [
+        {
+          "label": "itch.io",
+          "href": "https://siynrr.itch.io/umbrae",
+          "note": "Same free game"
+        }
+      ],
+      "storesNote": "Both buttons are the same free game: the APK from this page, or the itch.io page.",
       "video": {
         "src": "/assets/video/umbrae-6749.mp4",
         "poster": "/assets/video/umbrae-6749-poster.jpg",

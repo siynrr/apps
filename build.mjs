@@ -163,12 +163,13 @@ const home = page({
 // ---------- app pages ----------
 function downloadRow(app) {
   if (app.download) {
-    const also = app.alsoOn
-      ? `\n      <a class="btn" href="${esc(app.alsoOn.href)}" rel="noopener">${esc(app.alsoOn.label)}<small>${esc(app.alsoOn.note)}</small></a>`
-      : '';
-    const note = app.alsoOn
-      ? `\n    <p class="row-note">Both buttons are the same free game: the APK from this page, or the itch.io page.</p>`
-      : '';
+    // Every store the game is listed on gets its own button in the same row as the
+    // APK. The row wraps, so one store or three sit side by side and stack on a
+    // phone; adding a listing is a new object in apps.json and nothing else.
+    const stores = app.stores || (app.alsoOn ? [app.alsoOn] : []);
+    const also = stores.map((s) =>
+      `\n      <a class="btn" href="${esc(s.href)}" rel="noopener">${esc(s.label)}<small>${esc(s.note)}</small></a>`).join('');
+    const note = app.storesNote ? `\n    <p class="row-note">${esc(app.storesNote)}</p>` : '';
     return `<h2>Download ${esc(app.name)}:</h2>
     <div class="row">
       <a class="btn primary" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>${also}
