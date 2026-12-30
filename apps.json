@@ -26,7 +26,20 @@
         "/assets/img/umbrae-ashfall.png",
         "/assets/img/umbrae-darkv-1.png",
         "/assets/img/umbrae-darkv-2.png"
-      ]
+      ],
+      "alsoOn": {
+        "label": "itch.io",
+        "href": "https://siynrr.itch.io/umbrae",
+        "note": "Same free game"
+      },
+      "video": {
+        "src": "/assets/video/umbrae-6749.mp4",
+        "poster": "/assets/video/umbrae-6749-poster.jpg",
+        "width": 540,
+        "height": 960,
+        "caption": "A real run, ending at floor 6,749. 25 seconds, silent.",
+        "fallback": "Open the clip (MP4, 1 MB)"
+      }
     },
     {
       "slug": "humetc",

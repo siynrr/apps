@@ -132,13 +132,35 @@ const home = page({
 // ---------- app pages ----------
 function downloadRow(app) {
   if (app.download) {
+    const also = app.alsoOn
+      ? `\n      <a class="btn" href="${esc(app.alsoOn.href)}" rel="noopener">${esc(app.alsoOn.label)}<small>${esc(app.alsoOn.note)}</small></a>`
+      : '';
+    const note = app.alsoOn
+      ? `\n    <p class="row-note">Both buttons are the same free game: the APK from this page, or the itch.io page.</p>`
+      : '';
     return `<h2>Download ${esc(app.name)}:</h2>
     <div class="row">
-      <a class="btn" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>
-    </div>`;
+      <a class="btn" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>${also}
+    </div>${note}`;
   }
   return `<h2>Download ${esc(app.name)}:</h2>
     <div class="row"><span class="notyet">${esc(app.requirements)}</span></div>`;
+}
+
+function clipBlock(app) {
+  const v = app.video;
+  if (!v) return '';
+  // No autoplay: the clip starts only when the visitor presses play. muted and
+  // playsinline keep a phone from taking the video full-screen or making noise,
+  // preload=metadata keeps the page light, and the poster plus the link inside
+  // the element mean the page still reads if the file never loads.
+  return `<figure class="clip">
+      <video controls muted playsinline preload="metadata" width="${v.width}" height="${v.height}" poster="${esc(v.poster)}">
+        <source src="${esc(v.src)}" type="video/mp4">
+        <a href="${esc(v.src)}">${esc(v.fallback)}</a>
+      </video>
+      <figcaption>${esc(v.caption)}</figcaption>
+    </figure>`;
 }
 
 function shotRow(app) {
@@ -165,6 +187,8 @@ function appPage(app) {
     ${downloadRow(app)}
 
     <p class="body-text">${app.body}</p>
+
+    ${clipBlock(app)}
 
     ${shotRow(app)}
 
