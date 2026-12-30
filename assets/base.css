@@ -1,7 +1,8 @@
 /* SIYNRR Apps — the site's only stylesheet.
-   Layout and type scale follow playdead.com: black page, fixed black bar, one
-   900px column, Oswald throughout, small muted text, media blocks that carry
-   the weight. No JavaScript anywhere on this site. */
+   Layout and type scale follow playdead.com: one 900px column, Oswald
+   throughout, small muted text, media blocks that carry the weight. The page is
+   white with black type; the bar stays black, so the frame reads as a black
+   edge around a light page. Monochrome only. No JavaScript anywhere. */
 
 @font-face {
   font-family: 'Oswald';
@@ -12,12 +13,16 @@
 }
 
 :root {
-  --bg: #000;
-  --ink: #515352;
-  --text: #707070;
-  --bright: #b4b9be;
-  --white: #fff;
-  --panel: #101010;
+  --bg: #fff;
+  --ink: #6b6b6b;      /* quiet text: captions, stamps, secondary lines */
+  --text: #1c1c1c;     /* body copy */
+  --bright: #000;      /* strong text, links, headings */
+  --white: #000;       /* legacy alias used for headings and hovers */
+  --panel: #f4f4f4;
+  --rule: #e0e0e0;
+  --bar-bg: #000;
+  --bar-text: #b9b9b9;
+  --bar-strong: #fff;
   --col: 900px;
 }
 
@@ -51,21 +56,21 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
   top: 0;
   left: 0;
   width: 100%;
-  background: #000;
+  background: var(--bar-bg);
   z-index: 20;
   font-size: 19px;
   text-transform: uppercase;
   letter-spacing: .2px;
-  color: var(--ink);
+  color: var(--bar-text);
 }
 .bar .wrap {
   display: flex;
   align-items: center;
   height: 67px;
 }
-.bar a { color: var(--ink); transition: color .15s ease; }
-.bar a:hover { color: var(--white); }
-.bar .brand { color: var(--bright); margin-right: 26px; }
+.bar a { color: var(--bar-text); transition: color .15s ease; }
+.bar a:hover { color: var(--bar-strong); }
+.bar .brand { color: var(--bar-strong); margin-right: 26px; }
 .bar .item { position: relative; padding: 22px 10px 22px 0; margin-right: 10px; }
 .bar .right { margin-left: auto; }
 .bar .item.has-sub:hover .sub { display: block; }
@@ -75,7 +80,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
   top: 100%;
   left: 0;
   min-width: 170px;
-  background: #000;
+  background: var(--bar-bg);
   padding: 6px 0 10px;
   z-index: 30;
 }
@@ -96,19 +101,40 @@ main { padding-top: 100px; }
   padding-bottom: 54px;
 }
 
-.banner { display: block; position: relative; margin-bottom: 2.2%; }
-.banner img { width: 100%; }
-.banner .cap,
-.tile .cap {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 14px 0 12px;
-  color: var(--white);
+/* the lead entry: type only, no imagery, so the home page carries no game art */
+.banner {
+  display: block;
+  border: 1px solid var(--rule);
+  padding: 40px 30px 34px;
+  margin-bottom: 18px;
+  transition: border-color .15s ease;
+}
+.banner:hover { border-color: var(--bright); }
+.banner .nm {
+  display: block;
+  font-size: 54px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 12px;
   text-transform: uppercase;
+  color: var(--bright);
+}
+.banner .st {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
   letter-spacing: 3px;
-  font-size: 22px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .85);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.banner .cap {
+  display: block;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  letter-spacing: .4px;
+  color: var(--text);
 }
 
 .two {
@@ -116,23 +142,31 @@ main { padding-top: 100px; }
   gap: 18px;
   margin-bottom: 40px;
 }
-.two .tile { flex: 1; position: relative; display: block; }
-.two .tile img { width: 100%; }
-.two .tile .cap { font-size: 18px; letter-spacing: 2.5px; }
+.two .tile { flex: 1; display: block; }
 .two .tile.panel {
   background: var(--panel);
+  border: 1px solid var(--rule);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   aspect-ratio: 16 / 9;
+  transition: border-color .15s ease;
 }
-.two .tile.panel img { width: 88px; height: 88px; }
-.two .tile.panel .cap {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  text-shadow: none;
+.two .tile.panel:hover { border-color: var(--bright); }
+.two .tile.panel img { width: 72px; height: 72px; }
+.two .tile.panel .nm {
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bright);
+}
+.two .tile.panel .st {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .ending { width: 420px; max-width: 100%; margin: 0 auto 70px; }
@@ -168,6 +202,17 @@ h2 {
   transition: color .15s ease, border-color .15s ease;
 }
 .btn:hover { color: var(--white); border-color: var(--white); }
+.btn.primary {
+  background: var(--bright);
+  border-color: var(--bright);
+  color: var(--bg);
+}
+.btn.primary small { color: #d8d8d8; }
+.btn.primary:hover {
+  background: var(--bg);
+  color: var(--bright);
+}
+.btn.primary:hover small { color: var(--ink); }
 .btn small { display: block; font-size: 12px; letter-spacing: 1px; color: var(--text); margin-top: 7px; text-transform: none; }
 
 .body-text {
@@ -187,7 +232,7 @@ h2 {
 }
 .shots.n3 { grid-template-columns: repeat(3, 1fr); }
 .shots.n5 { grid-template-columns: repeat(5, 1fr); }
-.shots a { display: block; }
+.shots a { display: block; border: 1px solid var(--rule); }
 
 .req {
   font-size: 14px;
@@ -217,6 +262,15 @@ h2 {
 .prose strong { font-weight: 700; color: var(--bright); }
 .prose .stamp { font-size: 14px; letter-spacing: .4px; color: var(--ink); margin-bottom: 30px; }
 
+
+/* links carry an underline: on a white page with black type, weight alone does
+   not tell a link from emphasis */
+.prose a, .body-text a, footer a, .banner .cap a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 /* ---------- foot ---------- */
 footer {
   font-size: 14px;
@@ -224,7 +278,7 @@ footer {
   color: var(--text);
   margin-bottom: 70px;
   padding-top: 20px;
-  border-top: 1px solid #1a1a1a;
+  border-top: 1px solid var(--rule);
 }
 footer a { color: var(--bright); }
 footer a:hover { color: var(--white); }
@@ -240,6 +294,7 @@ footer a:hover { color: var(--white); }
   align-items: center;
   gap: 16px;
   background: var(--panel);
+  border: 1px solid var(--rule);
   padding: 20px;
 }
 .dev .tile img { width: 44px; height: 44px; }
@@ -259,7 +314,7 @@ footer a:hover { color: var(--white); }
 }
 .notyet {
   display: inline-block;
-  border: 1px solid #262626;
+  border: 1px solid var(--rule);
   padding: 16px 30px;
   font-size: 16px;
   letter-spacing: 2px;
@@ -278,7 +333,7 @@ footer a:hover { color: var(--white); }
   width: 100%;
   height: auto;
   background: #0a0a0a;
-  border: 1px solid #1c1c1c;
+  border: 1px solid var(--rule);
 }
 .clip figcaption {
   margin-top: 10px;
@@ -292,6 +347,34 @@ footer a:hover { color: var(--white); }
   letter-spacing: .4px;
   color: var(--ink);
   margin: -26px 0 40px;
+}
+
+
+.wide {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 22px 24px;
+  margin-bottom: 40px;
+  transition: border-color .15s ease;
+}
+.wide:hover { border-color: var(--bright); }
+.wide img { width: 56px; height: 56px; }
+.wide .nm {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bright);
+}
+.wide .st {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: .4px;
+  color: var(--ink);
 }
 
 /* ---------- small screens ---------- */
@@ -320,6 +403,10 @@ footer a:hover { color: var(--white); }
   .body-text, .prose p, .prose li { font-size: 15px; }
   .btn { padding: 13px 20px; font-size: 14px; letter-spacing: 1.5px; }
   .clip { max-width: min(78vw, 300px); }
+  .wide { padding: 18px; gap: 14px; }
+  .wide img { width: 48px; height: 48px; }
+  .banner { padding: 30px 20px 26px; }
+  .banner .nm { font-size: 34px; letter-spacing: 7px; }
   .row { gap: 10px; }
   .row-note { margin-top: -22px; }
   .shots.n3, .shots.n5 { grid-template-columns: 1fr; }

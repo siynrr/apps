@@ -97,20 +97,15 @@ const home = page({
     <p class="intro">${esc(site.intro)}</p>
 
     <a class="banner" href="/umbrae">
-      <img src="/assets/img/umbrae-ashfall.png" width="1440" height="810" alt="UMBRAE, floor 14 in the Ashfall region: the figure on a ledge under a saw, spikes below, the HUD showing floor, height and time.">
-      <span class="cap">UMBRAE — out now</span>
+      <span class="nm">UMBRAE</span>
+      <span class="st">Out now — Android</span>
+      <span class="cap">A black-and-white climb into the dark. Free, offline, no account. The screenshots and the clip are on the game page.</span>
     </a>
 
-    <div class="two">
-      <a class="tile" href="/umbrae">
-        <img src="/assets/img/umbrae-darkv-2.png" width="1440" height="810" alt="UMBRAE, floor 4,200: a saw and spikes in frame.">
-        <span class="cap">UMBRAE</span>
-      </a>
-      <a class="tile panel" href="https://humetc.app" rel="noopener">
-        <img src="/assets/icon-humetc.png" width="88" height="88" alt="">
-        <span class="cap">HUMETC</span>
-      </a>
-    </div>
+    <a class="wide" href="https://humetc.app" rel="noopener">
+      <img src="/assets/icon-humetc.png" width="56" height="56" alt="">
+      <span><span class="nm">HUMETC</span><span class="st">Out now — humetc.app</span></span>
+    </a>
 
     <div class="dev-wrap">
       <h2>In development</h2>
@@ -140,7 +135,7 @@ function downloadRow(app) {
       : '';
     return `<h2>Download ${esc(app.name)}:</h2>
     <div class="row">
-      <a class="btn" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>${also}
+      <a class="btn primary" href="${esc(app.download.href)}" rel="noopener">${esc(app.download.label)}<small>${esc(app.download.note)}</small></a>${also}
     </div>${note}`;
   }
   return `<h2>Download ${esc(app.name)}:</h2>
