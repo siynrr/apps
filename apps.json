@@ -5,7 +5,21 @@
     "owner": "SIYNRR",
     "owner_url": "https://go.siynrr.me",
     "lede": "UMBRAE and HUMETC, the two apps SIYNRR makes.",
-    "intro": "SIYNRR makes small, free apps for Android. Two are out today: UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app for people rather than bots."
+    "intro": "SIYNRR makes small, free apps for Android. Two are out today: UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app for people rather than bots.",
+    "donate": {
+      "label": "Donate",
+      "providers": [
+        {
+          "label": "PayPal",
+          "href": "https://paypal.me/siynrrr"
+        },
+        {
+          "label": "InstaPay",
+          "href": "https://ipn.eg/S/siynrr/instapay/0VizfV",
+          "newTab": true
+        }
+      ]
+    }
   },
   "apps": [
     {

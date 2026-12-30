@@ -280,6 +280,24 @@ function appPage(app) {
 
 const umbraePage = appPage(umbrae);
 
+// ---------- donate ----------
+// One button that opens a small menu above it. No JavaScript: the menu is a
+// native popover, so the browser itself closes it on Escape or a click outside,
+// and the trigger is a real button that keyboard and screen readers reach. Where
+// the browser has no popover support the menu is shown as a plain list instead,
+// so the two ways to give are never hidden.
+function donateBlock() {
+  const d = site.donate;
+  if (!d || !d.providers || !d.providers.length) return '';
+  const items = d.providers.map((p) =>
+    `\n      <a href="${esc(p.href)}" rel="noopener"${p.newTab ? ' target="_blank"' : ''}>${esc(p.label)}</a>`).join('');
+  return `<div class="donate">
+    <button type="button" class="btn donate-trigger" popovertarget="donate-menu">${esc(d.label)}</button>
+    <div id="donate-menu" class="donate-menu" popover>${items}
+    </div>
+  </div>`;
+}
+
 // ---------- about ----------
 const about = page({
   title: `About — ${site.name}`,
@@ -295,6 +313,7 @@ const about = page({
     <p><strong>HUMETC</strong> is live at <a href="https://humetc.app" rel="noopener">humetc.app</a>. A text-only social app for people rather than bots: invite-only, a person approves every new member, and there is no feed built to keep you scrolling.</p>
     <p>Both are free to download and use, with the detail on each app's own page. Android first. This site has no accounts, no advertising and no analytics.</p>
     <p>My other work is at <a href="${GO}" rel="noopener">Go.Siynrr.me</a>.</p>
+    ${donateBlock()}
   </div>
 </main>`,
 });
