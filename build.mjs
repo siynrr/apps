@@ -96,10 +96,9 @@ const home = page({
   <div class="wrap">
     <p class="intro">${esc(site.intro)}</p>
 
-    <a class="banner" href="/umbrae">
-      <span class="nm">UMBRAE</span>
-      <span class="st">Out now — Android</span>
-      <span class="cap">A black-and-white climb into the dark. Free, offline, no account. The screenshots and the clip are on the game page.</span>
+    <a class="wide" href="/umbrae">
+      <img src="/assets/icon-umbrae.png" width="56" height="56" alt="">
+      <span><span class="nm">UMBRAE</span><span class="st">Out now — Android, free, offline</span></span>
     </a>
 
     <a class="wide" href="https://humetc.app" rel="noopener">
@@ -159,10 +158,11 @@ function clipBlock(app) {
 }
 
 function shotRow(app) {
-  const shots = (app.shots || []).slice(0, 5);
+  const shots = (app.shots || []).slice(0, 8).map((s) =>
+    typeof s === 'string' ? { src: s, alt: `${app.name} screenshot` } : s);
   if (!shots.length) return '';
   return `<div class="shots n${shots.length}">
-${shots.map((src, i) => `      <a href="${esc(src)}"><img src="${esc(src)}" alt="${esc(app.name)} screenshot ${i + 1}" loading="lazy"></a>`).join('\n')}
+${shots.map((s) => `      <a href="${esc(s.src)}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1200" height="675" loading="lazy"></a>`).join('\n')}
     </div>`;
 }
 

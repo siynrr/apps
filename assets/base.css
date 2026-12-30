@@ -231,6 +231,7 @@ h2 {
   margin-bottom: 40px;
 }
 .shots.n3 { grid-template-columns: repeat(3, 1fr); }
+.shots.n8 { grid-template-columns: repeat(2, 1fr); }
 .shots.n5 { grid-template-columns: repeat(5, 1fr); }
 .shots a { display: block; border: 1px solid var(--rule); }
 
@@ -409,6 +410,6 @@ footer a:hover { color: var(--white); }
   .banner .nm { font-size: 34px; letter-spacing: 7px; }
   .row { gap: 10px; }
   .row-note { margin-top: -22px; }
-  .shots.n3, .shots.n5 { grid-template-columns: 1fr; }
+  .shots.n3, .shots.n5, .shots.n8 { grid-template-columns: 1fr; }
   footer { margin-bottom: 40px; }
 }

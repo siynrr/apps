@@ -23,9 +23,38 @@
         "note": "APK, Android 7+"
       },
       "shots": [
-        "/assets/img/umbrae-ashfall.png",
-        "/assets/img/umbrae-darkv-1.png",
-        "/assets/img/umbrae-darkv-2.png"
+        {
+          "src": "/assets/img/umbrae-01-ashfall.jpg",
+          "alt": "UMBRAE, floor 60 in Ashfall: the quiet start, the figure standing on a ledge under the first stones."
+        },
+        {
+          "src": "/assets/img/umbrae-02-chalk.jpg",
+          "alt": "UMBRAE, floor 150 in Chalk: white stone ledges standing out against the dark."
+        },
+        {
+          "src": "/assets/img/umbrae-03-ironworks.jpg",
+          "alt": "UMBRAE, floor 300 in Ironworks: mid-jump, coins strung upward."
+        },
+        {
+          "src": "/assets/img/umbrae-04-glass.jpg",
+          "alt": "UMBRAE, floor 650 in Glass: a coin run on black glass."
+        },
+        {
+          "src": "/assets/img/umbrae-05-sump.jpg",
+          "alt": "UMBRAE, floor 1,200 in Sump II: a saw blade passing at head height."
+        },
+        {
+          "src": "/assets/img/umbrae-06-ossuary.jpg",
+          "alt": "UMBRAE, floor 4,500 in Ossuary V: a hand reaching out of the wall and a jaw over the next ledge."
+        },
+        {
+          "src": "/assets/img/umbrae-07-ossuary-x.jpg",
+          "alt": "UMBRAE, floor 9,500 in Ossuary X: deep and quiet."
+        },
+        {
+          "src": "/assets/img/umbrae-08-death-card.jpg",
+          "alt": "UMBRAE: the card after a run, with floor, height, time and coins."
+        }
       ],
       "alsoOn": {
         "label": "itch.io",
