@@ -1,4 +1,4 @@
 # Built binaries do not belong in git: the APK that ships is the one served
 # from Cloudflare Pages at /download/umbrae.apk. Nothing in the site build reads
 # this folder from git.
-download/
+/download/
