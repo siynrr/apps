@@ -1,11 +1,11 @@
 {
   "site": {
-    "name": "SIYNRR Apps",
+    "name": "CateLitco",
     "domain": "app.siynrr.me",
-    "owner": "SIYNRR",
+    "owner": "CateLitco",
     "owner_url": "https://go.siynrr.me",
-    "lede": "UMBRAE and HUMETC, the two apps SIYNRR makes.",
-    "intro": "SIYNRR makes small, free apps for Android. Two are out today: UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app for people rather than bots.",
+    "lede": "UMBRAE and HUMETC, the two apps CateLitco makes.",
+    "intro": "CateLitco makes small, free apps for Android. Two are out today: UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app for people rather than bots.",
     "donate": {
       "label": "Donate",
       "providers": [
@@ -19,7 +19,14 @@
           "newTab": true
         }
       ]
-    }
+    },
+    "tagline": "Beyond Categories. Into Worlds.",
+    "positioning": "Independent Game Studio",
+    "industry": "Independent Game Development",
+    "socialCategory": "Video Game Developer",
+    "description500": "CateLitco is an independent game studio creating original video games and interactive experiences across diverse genres. Driven by creativity, curiosity, and a passion for game development, we explore new ideas, build imaginative worlds, and craft engaging experiences for players around the globe. From unique gameplay concepts to immersive digital adventures, every creation reflects our belief that great games should go beyond expectations and categories.",
+    "description150": "CateLitco is an independent game studio creating original games and interactive experiences across genres. Beyond Categories. Into Worlds.",
+    "keywords": "Independent Game Studio, Indie Game Developer, Original Video Games, Game Development, Interactive Experiences, Indie Games"
   },
   "apps": [
     {

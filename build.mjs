@@ -1,4 +1,4 @@
-// SIYNRR Apps — static site generator.
+// CateLitco (app.siynrr.me) — static site generator.
 // Layout and type scale follow playdead.com. No JavaScript is emitted anywhere:
 // the menu is CSS-only and every page is plain HTML.
 //
@@ -30,7 +30,7 @@ const CSSV = (() => {
 function bar() {
   return `<nav class="bar">
   <div class="wrap">
-    <a class="brand" href="/">${esc(site.name)}</a>
+    <a class="brand" href="/">${esc(site.name)}<span class="tag">${esc(site.tagline)}</span></a>
     <div class="item has-sub" tabindex="0">
       <a href="/games/">Games</a>
       <div class="sub">
@@ -48,13 +48,13 @@ function bar() {
 function footer() {
   return `<footer>
   <div class="wrap">
-    <span>© 2026 SIYNRR. All rights reserved.</span>
+    <span>© 2026 ${esc(site.name)}. All rights reserved.</span>
     <a href="/policies/">Policies</a>
   </div>
 </footer>`;
 }
 
-function head({ title, description, canonical, ogImage = '/assets/img/og-site.jpg', ogImageAlt = 'SIYNRR Apps', ogType = 'website', jsonLd = '' }) {
+function head({ title, description, canonical, ogImage = '/assets/img/og-site.jpg', ogImageAlt = 'CateLitco', ogType = 'website', jsonLd = '' }) {
   const origin = `https://${site.domain}`;
   const image = `${origin}${ogImage}`;
   const ld = jsonLd ? `\n<script type="application/ld+json">${jsonLd}</script>` : '';
@@ -65,6 +65,7 @@ function head({ title, description, canonical, ogImage = '/assets/img/og-site.jp
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="keywords" content="${esc(site.keywords || '')}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${esc(canonical)}">
@@ -114,10 +115,11 @@ const siteLd = JSON.stringify({
     {
       '@type': 'Organization',
       '@id': `https://${site.domain}/#organization`,
-      name: 'SIYNRR',
+      name: 'CateLitco',
       url: GO,
       logo: `https://${site.domain}/assets/icon-umbrae.png`,
-      description: 'SIYNRR makes small, free Android games and apps.',
+      slogan: site.tagline,
+      description: site.description500,
     },
     {
       '@type': 'WebSite',
@@ -131,15 +133,15 @@ const siteLd = JSON.stringify({
 });
 
 const home = page({
-  title: 'SIYNRR Apps — free Android games and apps',
-  description: 'UMBRAE, a black-and-white climb into the dark, and HUMETC, a text-only social app. Free Android downloads from SIYNRR, made by one person.',
+  title: 'CateLitco — Independent Game Studio',
+  description: site.description150,
   canonical: `https://${site.domain}/`,
   ogImage: '/assets/img/og-site.jpg',
-  ogImageAlt: 'SIYNRR Apps: free Android games and apps, made by one person.',
+  ogImageAlt: 'CateLitco: an independent game studio. Beyond Categories. Into Worlds.',
   jsonLd: siteLd,
   body: `<main>
   <div class="wrap">
-    <h1 class="sr-only">SIYNRR Apps: free Android games and apps</h1>
+    <h1 class="sr-only">CateLitco: an independent game studio</h1>
     <p class="intro">${esc(site.intro)}</p>
 
     <a class="wide" href="/umbrae">
@@ -165,6 +167,12 @@ const home = page({
         </a>
       </div>
     </div>
+
+    <section class="studio">
+      <h2>About CateLitco</h2>
+      <p>${esc(site.description500)}</p>
+      <p class="studio-line">${esc(site.positioning)} · ${esc(site.industry)} · ${esc(site.tagline)}</p>
+    </section>
   </div>
 </main>`,
 });
@@ -249,8 +257,8 @@ const umbraeLd = JSON.stringify({
   },
   downloadUrl: `https://${site.domain}/download/umbrae.apk`,
   sameAs: ['https://siynrr.itch.io/umbrae'],
-  author: { '@type': 'Organization', name: 'SIYNRR', url: GO },
-  publisher: { '@type': 'Organization', name: 'SIYNRR', url: GO },
+  author: { '@type': 'Organization', name: 'CateLitco', url: GO },
+  publisher: { '@type': 'Organization', name: 'CateLitco', url: GO },
 });
 
 function appPage(app) {
@@ -259,13 +267,13 @@ function appPage(app) {
     : '';
   const umbrae = app.slug === 'umbrae';
   return page({
-    title: umbrae ? 'UMBRAE — a free black-and-white climbing game for Android' : `${app.name} — coming to Android from SIYNRR`,
+    title: umbrae ? 'UMBRAE — a free black-and-white climbing game for Android' : `${app.name} — coming to Android from CateLitco`,
     description: umbrae
       ? 'A free black-and-white climbing game for Android: ledges that end, rocks that fall, hands out of the walls, arrows that follow you. Plays offline, no account.'
       : app.description,
     canonical: umbrae ? `https://${site.domain}/umbrae` : `https://${site.domain}/${app.slug}/`,
     ogImage: umbrae ? '/assets/img/og-umbrae.jpg' : '/assets/og.png',
-    ogImageAlt: umbrae ? 'UMBRAE: a small figure on a stone ledge in a dark shaft.' : `${app.name}, from SIYNRR`,
+    ogImageAlt: umbrae ? 'UMBRAE: a small figure on a stone ledge in a dark shaft.' : `${app.name}, from CateLitco`,
     jsonLd: umbrae ? umbraeLd : '',
     body: `<main>
   <div class="wrap">
@@ -316,7 +324,9 @@ const about = page({
   <div class="wrap prose">
     <h1>About</h1>
     <p>${esc(site.name)} is the home for the apps I build. This page says what they are and who makes them.</p>
-    <p>I'm Sameh Nassar, SIYNRR online. I work in business intelligence and strategic research, and the apps here are mine.</p>
+    <p>${esc(site.description500)}</p>
+    <p>${esc(site.positioning)} · ${esc(site.industry)} · ${esc(site.socialCategory)}</p>
+    <p>I'm Sameh Nassar, CateLitco online. I work in business intelligence and strategic research, and the apps here are mine.</p>
     <p>There are two of them today.</p>
     <p><strong>UMBRAE</strong> is a black-and-white climb into the dark, out now for Android. Ledges that end, rocks that fall, hands out of the walls, and arrows that turn to follow you. It plays offline, needs no account, and keeps your progress on your phone. <a href="/umbrae">The game page</a>.</p>
     <p><strong>HUMETC</strong> is live at <a href="https://humetc.app" rel="noopener">humetc.app</a>. A text-only social app for people rather than bots: invite-only, a person approves every new member, and there is no feed built to keep you scrolling.</p>
@@ -389,7 +399,7 @@ const gamesList = data.apps.map((a) => {
 
 const games = page({
   title: 'Games — UMBRAE, HUMETC and what is coming next',
-  description: 'Everything SIYNRR makes for Android: UMBRAE, a black-and-white climbing game out now; HUMETC, a text-only social app; and Jisro and FocusUp, still in development.',
+  description: 'Everything CateLitco makes for Android: UMBRAE, a black-and-white climbing game out now; HUMETC, a text-only social app; and Jisro and FocusUp, still in development.',
   canonical: `https://${site.domain}/games/`,
   body: `<main>
   <div class="wrap prose">

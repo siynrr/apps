@@ -1,4 +1,4 @@
-/* SIYNRR Apps — the site's only stylesheet.
+/* CateLitco (app.siynrr.me) — the site's only stylesheet.
    Layout and type scale follow playdead.com: one 900px column, Oswald
    throughout, small muted text, media blocks that carry the weight. The page is
    white with black type; the bar stays black, so the frame reads as a black
@@ -538,3 +538,19 @@ footer a:hover { color: var(--bar-text); }
   .shots.n3, .shots.n5, .shots.n8 { grid-template-columns: 1fr; }
   footer { margin-bottom: 40px; }
 }
+
+
+/* CateLitco: the tagline sits with the wordmark, quiet, and the About block closes the page. */
+.bar .brand .tag {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .55;
+  margin-top: 2px;
+}
+.studio { margin-top: 72px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.12); }
+.studio h2 { font-size: 18px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 18px; }
+.studio p { max-width: 720px; line-height: 1.65; opacity: .82; }
+.studio .studio-line { margin-top: 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .5; }
+@media (max-width: 760px) { .bar .brand .tag { display: none; } }
