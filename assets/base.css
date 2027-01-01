@@ -81,6 +81,10 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
 .bar .brand { color: var(--bar-strong); margin-right: 26px; }
 .bar .item { position: relative; padding: 22px 10px 22px 0; margin-right: 10px; }
 .bar .right { margin-left: auto; }
+.bar .socials { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.bar .socials a { display: inline-flex; width: 17px; height: 17px; opacity: .8; }
+.bar .socials a:hover { opacity: 1; }
+.bar .socials svg { width: 100%; height: 100%; fill: currentColor; display: block; }
 .bar .item.has-sub:hover .sub { display: block; }
 .bar .sub {
   display: none;
@@ -514,6 +518,8 @@ footer a:hover { color: var(--bar-text); }
   }
   .bar .brand { white-space: nowrap; margin-right: auto; }
   .bar .right { order: 2; margin-left: auto; }
+  .bar .socials { order: 4; margin-left: 8px; gap: 12px; padding-left: 2px; }
+  .bar .socials a { width: 15px; height: 15px; }
   .bar .item { order: 3; padding: 4px 12px 4px 0; margin-right: 2px; }
   .bar .sub a { font-size: 15px; }
   main { padding-top: 104px; }

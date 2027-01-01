@@ -17,6 +17,25 @@ const esc = (s = '') =>
 
 const GO = 'https://go.siynrr.me';
 
+// Header icon row. One entry per account that is actually live; add the rest
+// here when Sameh sends the URLs. YouTube is linked by channel id so the link
+// survives the handle being renamed. Monochrome inline SVG only: no icon font,
+// no external requests.
+const SOCIALS = [
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/channel/UCYw8elAFzjwEPbdNyujmMzQ',
+    path: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+  },
+];
+
+function socials() {
+  const items = SOCIALS.map(
+    (s) => `<a href="${s.href}" rel="noopener" aria-label="${esc(s.name)}" title="${esc(s.name)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${s.path}"/></svg></a>`
+  ).join('\n      ');
+  return `<div class="socials">\n      ${items}\n    </div>`;
+}
+
 // The stylesheet URL carries a hash of its own contents, so a phone that cached
 // last deploy's CSS asks for a URL it has never seen and gets the current file.
 const CSSV = (() => {
@@ -40,7 +59,7 @@ function bar() {
     </div>
     <a class="item" href="/about/">About</a>
     <a class="item" href="/policies/">Policies</a>
-    <a class="item right" href="${GO}" rel="noopener">Go.Siynrr.me</a>
+    ${socials()}
   </div>
 </nav>`;
 }

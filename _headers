@@ -12,3 +12,9 @@
 
 /assets/*
   Cache-Control: public, max-age=3600
+
+# The dashboard's direct upload stores .css as text/plain, which a browser
+# refuses to apply under nosniff. Say the type explicitly so a zip upload
+# renders like a wrangler deploy.
+/assets/*.css
+  Content-Type: text/css; charset=utf-8
