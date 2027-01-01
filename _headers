@@ -18,3 +18,8 @@
 # renders like a wrangler deploy.
 /assets/*.css
   Content-Type: text/css; charset=utf-8
+
+# The dashboard's zip upload serves .ico with no Content-Type at all. Name it,
+# so a browser that asked for an icon is told what it got.
+/assets/favicon.ico
+  Content-Type: image/x-icon

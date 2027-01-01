@@ -78,7 +78,10 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--white); outline
 }
 .bar a { color: var(--bar-text); transition: color .15s ease; white-space: nowrap; }
 .bar a:hover { color: var(--bar-strong); }
-.bar .brand { color: var(--bar-strong); margin-right: 26px; }
+.bar .brand { color: var(--bar-strong); margin-right: 26px; display: inline-flex; align-items: center; gap: 10px; }
+.bar .brand .brand-mark { width: 1.05em; height: 1.05em; display: block; flex: none; fill: currentColor;
+  align-self: flex-start; margin-top: 4px; }
+.bar .brand .wm { display: block; }
 .bar .item { position: relative; padding: 22px 10px 22px 0; margin-right: 10px; }
 .bar .right { margin-left: auto; }
 .bar .socials { display: flex; align-items: center; gap: 12px; margin-left: auto; }

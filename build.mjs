@@ -45,11 +45,16 @@ const CSSV = (() => {
   return h.toString(36).slice(0, 8);
 })();
 
+// The studio mark (mark 08, "eclipse"): one path for the ring with the disc's
+// clearance cut out, one circle for the disc. Inlined so its fill follows the
+// bar's colour, and sized in em so it scales with the bar.
+const MARK = `<svg class="brand-mark" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M 623.666 165.397 A 400.000 400.000 0 1 0 768.410 715.425 A 288.000 288.000 0 0 1 559.223 724.647 A 252.000 252.000 0 1 1 437.036 260.337 A 288.000 288.000 0 0 1 623.666 165.397 Z"/><circle cx="652.000" cy="452.000" r="258.000"/></g></svg>`;
+
 // ---------- shell ----------
 function bar() {
   return `<nav class="bar">
   <div class="wrap">
-    <a class="brand" href="/">${esc(site.name)}<span class="tag">${esc(site.tagline)}</span></a>
+    <a class="brand" href="/">${MARK}<span class="wm"><span class="name">${esc(site.name)}</span><span class="tag">${esc(site.tagline)}</span></span></a>
     <div class="item has-sub" tabindex="0">
       <a href="/games/">Games</a>
       <div class="sub">
@@ -89,8 +94,8 @@ function head({ title, description, canonical, ogImage = '/assets/img/og-site.jp
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/base.css?v=${CSSV}">
 <meta property="og:type" content="${esc(ogType)}">
